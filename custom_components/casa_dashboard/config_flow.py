@@ -11,9 +11,9 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import selector
 
 from .const import (
-    CONF_ADMIN_ONLY, CONF_AC, CONF_LIGHTS, CONF_BATTERY_INVERT, CONF_DEMAND, CONF_DEVICES, CONF_EQUIPMENT, CONF_HIDRO, CONF_IMAGE, CONF_PROGRAMS, CONF_ACM, CONF_CAR, CONF_CAR_NAME,
+    CONF_ADMIN_ONLY, CONF_AC, CONF_DEHUM, CONF_LOADS, CONF_LIGHTS, CONF_BATTERY_INVERT, CONF_DEMAND, CONF_DEVICES, CONF_EQUIPMENT, CONF_HIDRO, CONF_BILLS, CONF_IMAGE, CONF_PROGRAMS, CONF_ACM, CONF_CAR, CONF_CAR_NAME, CONF_ROBOT, CONF_ROBOT_NAME,
     CONF_MODE, CONF_MODE_REASON, CONF_PUFFER, CONF_THERMOSTATS, CONF_TITLE, CONF_WEATHER, DEFAULT_IMAGE, DOMAIN, ENERGY_KEYS,
-    CONF_ALERT_PUFFER, CONF_ALERT_SOC, CONF_BATTERY_KWH, CONF_BATTERY_RESERVE, CONF_PRICE_EXPORT, CONF_PRICE_IMPORT, NUM_DEFAULTS, TODAY_KEYS,
+    CONF_ALERT_PUFFER, CONF_ALERT_SOC, CONF_BATTERY_KWH, CONF_BATTERY_RESERVE, CONF_BAL_EXTRA, CONF_PRICE_EXPORT, CONF_PRICE_IMPORT, NUM_DEFAULTS, TODAY_KEYS,
 )
 from .parse import detect_car, detect_deye, detect_today, thermostat_text
 
@@ -37,12 +37,12 @@ STEPS: dict[str, list[tuple[str, Any, bool]]] = {
     "energy": [(k, _ent("sensor"), False) for k in ENERGY_KEYS] + [
         (CONF_BATTERY_INVERT, BOOL, True), (CONF_BATTERY_KWH, _num(500, 0.1, "kWh"), True), (CONF_BATTERY_RESERVE, _num(100, 1, "%"), True)],
     "today": [(k, _ent("sensor"), False) for k in TODAY_KEYS] + [
-        (CONF_PRICE_IMPORT, _num(10, 0.001, "lei/kWh"), True), (CONF_PRICE_EXPORT, _num(10, 0.001, "lei/kWh"), True)],
+        (CONF_PRICE_IMPORT, _num(10, 0.001, "lei/kWh"), True), (CONF_PRICE_EXPORT, _num(10, 0.001, "lei/kWh"), True), (CONF_BAL_EXTRA, MULTI, False)],
     "heating": [(CONF_THERMOSTATS, MULTI, False), (CONF_MODE, _ent(["input_select", "select", "sensor"]), False),
                 (CONF_MODE_REASON, _ent(["input_text", "sensor"]), False),
                 (CONF_PUFFER, _ent("sensor"), False), (CONF_ACM, _ent("sensor"), False), (CONF_DEMAND, _ent("sensor"), False), (CONF_EQUIPMENT, MULTI, False),
                 (CONF_PROGRAMS, MULTI, False)],
-    "extra": [(CONF_HIDRO, MULTI, False), (CONF_DEVICES, MULTI, False), (CONF_LIGHTS, MULTI, False), (CONF_AC, MULTI, False), (CONF_CAR, TEXT, False), (CONF_CAR_NAME, TEXT, False),
+    "extra": [(CONF_HIDRO, MULTI, False), (CONF_BILLS, MULTI, False), (CONF_DEVICES, MULTI, False), (CONF_LIGHTS, MULTI, False), (CONF_AC, MULTI, False), (CONF_DEHUM, MULTI, False), (CONF_LOADS, MULTI, False), (CONF_CAR, TEXT, False), (CONF_CAR_NAME, TEXT, False), (CONF_ROBOT, TEXT, False), (CONF_ROBOT_NAME, TEXT, False),
               (CONF_ALERT_SOC, _num(100, 1, "%"), True), (CONF_ALERT_PUFFER, _num(90, 1, "°C"), True)],
 }
 ORDER = list(STEPS)

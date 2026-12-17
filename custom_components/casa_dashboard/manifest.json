@@ -3,11 +3,15 @@
   "name": "Casa",
   "codeowners": [],
   "config_flow": true,
-  "dependencies": ["frontend", "http", "panel_custom"],
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom"
+  ],
   "documentation": "https://www.home-assistant.io/integrations/panel_custom/",
   "integration_type": "service",
   "iot_class": "calculated",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.24.2"
+  "version": "0.36.1"
 }

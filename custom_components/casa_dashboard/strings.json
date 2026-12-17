@@ -49,11 +49,13 @@
           "forecast_rest": "Forecast: rest of today",
           "forecast_tomorrow": "Forecast: tomorrow",
           "price_import": "Import price (per kWh)",
-          "price_export": "Export price (per kWh)"
+          "price_export": "Export price (per kWh)",
+          "bal_extra": "Earlier months (balance)"
         },
         "data_description": {
           "price_import": "What you pay per kWh taken from the grid, VAT included. Used for the monthly balance; 0 = hidden.",
-          "price_export": "What you get (or are credited) per kWh sent to the grid."
+          "price_export": "What you get (or are credited) per kWh sent to the grid.",
+          "bal_extra": "Months HA has no statistics for, one per line, from the Deye app: 2026-09 = produced 1888.8, used 852, import 12.9, export 1010 (kWh). Months HA has come from HA."
         }
       },
       "heating": {
@@ -81,20 +83,30 @@
         "description": "Last step.",
         "data": {
           "hidro": "Hidroelectrica contracts",
+          "bills": "Other bills",
           "devices": "Watched devices",
           "alert_soc": "Alert when the battery is below",
           "alert_puffer": "Alert when the buffer tank is below",
           "car": "Car (OverDrive)",
           "car_name": "Car name",
           "lights": "Outdoor lights",
-          "ac": "Air conditioning"
+          "ac": "Air conditioning",
+          "dehum": "Dehumidifiers",
+          "loads": "Other consumers",
+          "robot": "Robot vacuum (Dreame)",
+          "robot_name": "Robot name"
         },
         "data_description": {
           "hidro": "One per line: name = contract number. Example: Home = 8001234567",
+          "bills": "One per line: name = the account's \"amount due\" sensor (e.g. from Utilități România); the due date, last bill and PDF link are read from the sensors next to it. Example: Gas = sensor.premier_energy_home_de_plata",
           "devices": "One per line: name = entity. Unavailable ones turn red after 5 minutes.",
           "car": "The OverDrive device id, e.g. overdrive_123456 (as in its entity ids). Empty = no car card.",
           "lights": "One per line: name = entity (switch or light). Example: Gazebo = switch.gazebo. The sunset / sunrise automation comes from the lumini_exterior.yaml package.",
-          "ac": "One per line: name = climate entity. Example: Living room AC = climate.ac_living"
+          "ac": "One per line: name = climate entity, optionally the power and energy sensors of its plug. Example: AC Living = climate.ac_living = sensor.plug_ac_power = sensor.plug_ac_energy",
+          "dehum": "One per line: name = humidifier entity, then its helpers in any order: mode (input_select), reason (input_text), target humidity (input_number), program windows as start and stop pairs (input_datetime), alarms (binary_sensor, e.g. tank full). Example: Dehumidifier = humidifier.senso_25 = input_select.dehum_mode = input_text.dehum_reason = input_number.dehum_target = input_datetime.dehum_start = input_datetime.dehum_stop = binary_sensor.senso_25_tank_full",
+          "loads": "One per line: name = plug (switch), its power and energy sensors, optionally a state sensor and the W above which it runs. Example: Dryer = switch.dryer_plug = sensor.dryer_plug_power = sensor.dryer_plug_energy = sensor.dryer_state = 250 W",
+          "robot": "The Dreame Vacuum entity, e.g. vacuum.robot_aspirator (or just robot_aspirator). Empty = no robot card.",
+          "robot_name": "Name shown on the card, e.g. Robot."
         }
       }
     }
@@ -146,11 +158,13 @@
           "forecast_rest": "Forecast: rest of today",
           "forecast_tomorrow": "Forecast: tomorrow",
           "price_import": "Import price (per kWh)",
-          "price_export": "Export price (per kWh)"
+          "price_export": "Export price (per kWh)",
+          "bal_extra": "Earlier months (balance)"
         },
         "data_description": {
           "price_import": "What you pay per kWh taken from the grid, VAT included. Used for the monthly balance; 0 = hidden.",
-          "price_export": "What you get (or are credited) per kWh sent to the grid."
+          "price_export": "What you get (or are credited) per kWh sent to the grid.",
+          "bal_extra": "Months HA has no statistics for, one per line, from the Deye app: 2026-09 = produced 1888.8, used 852, import 12.9, export 1010 (kWh). Months HA has come from HA."
         }
       },
       "heating": {
@@ -178,20 +192,30 @@
         "description": "Last step.",
         "data": {
           "hidro": "Hidroelectrica contracts",
+          "bills": "Other bills",
           "devices": "Watched devices",
           "alert_soc": "Alert when the battery is below",
           "alert_puffer": "Alert when the buffer tank is below",
           "car": "Car (OverDrive)",
           "car_name": "Car name",
           "lights": "Outdoor lights",
-          "ac": "Air conditioning"
+          "ac": "Air conditioning",
+          "dehum": "Dehumidifiers",
+          "loads": "Other consumers",
+          "robot": "Robot vacuum (Dreame)",
+          "robot_name": "Robot name"
         },
         "data_description": {
           "hidro": "One per line: name = contract number. Example: Home = 8001234567",
+          "bills": "One per line: name = the account's \"amount due\" sensor (e.g. from Utilități România); the due date, last bill and PDF link are read from the sensors next to it. Example: Gas = sensor.premier_energy_home_de_plata",
           "devices": "One per line: name = entity. Unavailable ones turn red after 5 minutes.",
           "car": "The OverDrive device id, e.g. overdrive_123456 (as in its entity ids). Empty = no car card.",
           "lights": "One per line: name = entity (switch or light). Example: Gazebo = switch.gazebo. The sunset / sunrise automation comes from the lumini_exterior.yaml package.",
-          "ac": "One per line: name = climate entity. Example: Living room AC = climate.ac_living"
+          "ac": "One per line: name = climate entity, optionally the power and energy sensors of its plug. Example: AC Living = climate.ac_living = sensor.plug_ac_power = sensor.plug_ac_energy",
+          "dehum": "One per line: name = humidifier entity, then its helpers in any order: mode (input_select), reason (input_text), target humidity (input_number), program windows as start and stop pairs (input_datetime), alarms (binary_sensor, e.g. tank full). Example: Dehumidifier = humidifier.senso_25 = input_select.dehum_mode = input_text.dehum_reason = input_number.dehum_target = input_datetime.dehum_start = input_datetime.dehum_stop = binary_sensor.senso_25_tank_full",
+          "loads": "One per line: name = plug (switch), its power and energy sensors, optionally a state sensor and the W above which it runs. Example: Dryer = switch.dryer_plug = sensor.dryer_plug_power = sensor.dryer_plug_energy = sensor.dryer_state = 250 W",
+          "robot": "The Dreame Vacuum entity, e.g. vacuum.robot_aspirator (or just robot_aspirator). Empty = no robot card.",
+          "robot_name": "Name shown on the card, e.g. Robot."
         }
       }
     }

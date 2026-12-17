@@ -17,16 +17,20 @@ Un panou de casă pentru Home Assistant, gândit pentru PC și pentru telefon: e
 ## Ce arată
 
 - **Energie acum**: fluxul solar → casă / baterie / rețea, MPPT-uri, tensiunea rețelei, cât mai ține bateria, energia de azi și prognoza.
-- **Factura de curent**: contractele Hidroelectrica, cu sold, scadență și ultima factură.
+- **Facturi**: contractele Hidroelectrica și orice alți furnizori (de ex. din integrarea Utilități România), cu sold, scadență și ultima factură; placa arată soldul total de plată.
 - **Termostate**: temperatura, temperatura setată, umiditatea și dacă zona cere căldură.
 - **Camera tehnică**: puffer și ACM ca rezervoare, modul de încălzire, echipamentele (pornit / oprit, de cât timp, cât au mers azi).
 - **Programe fixe** ținute pe un Shelly (componente virtuale), cu editor de ore.
-- **Lumini exterior**, **aer condiționat** (orice entitate `climate`), **mașina** (prin OverDrive) și **dispozitive urmărite**.
+- **Termostate** cu fereastră proprie: cadran, pas de 0,5°, moduri și graficul zilei de la 00:00.
+- **Lumini exterior**, **aer condiționat** (orice entitate `climate`, cu consum pe priză), **dezumidificatoare**, **mașina** (prin OverDrive) și **dispozitive urmărite**.
+- **Consumatori**: aparatele pe prize cu măsurare (uscător, mașină de spălat, lumini) plus tot ce are senzor de putere, cu stare (Rulează / Repaus / Gata), W acum, kWh azi și cât din consumul casei e măsurat.
+- **Robot aspirator** (integrarea Dreame Vacuum): stare, baterie, curățenie pe camere, stație, consumabile și hartă.
+- **Invertor** (Deye prin Solarman): fereastră cu setările citite din invertor; modificările se scriu doar de un administrator, după confirmare.
 - **Grafice pe zi** (de la 00:00, cu butoane **Azi / Ieri**): energie (consum, rețea, solar, baterie), baterie, tensiune rețea, puffer și ACM cu intervalele în care au mers echipamentele și termostatele, câte un grafic pe termostat.
 - **Bilanț lunar** pe ultimele 12 luni: produs, consum, import, export, cost net și economie în lei, din prețurile de import și export introduse în Configurează → Energia de azi (din statisticile HA, fără senzori în plus).
 - **Vremea** sus, cu prognoza pe 3 zile; la atingere se deschide [Clock Weather Card](https://github.com/pkissling/clock-weather-card), dacă e instalat din HACS (altfel fereastra standard).
 - **Alerte** sus: dispozitive căzute, facturi aproape de scadență, baterie sau puffer sub prag.
-- **Telefon**: plăci pe două coloane, colorate după stare; atingerea deschide cardul într-o fereastră de jos.
+- **Telefon și PC**: plăci colorate după stare; atingerea deschide cardul într-o fereastră.
 - Română și engleză, cu comutator în pagină.
 
 ## Instalare
@@ -81,4 +85,4 @@ MIT – vezi [LICENSE](LICENSE).
 
 ## English
 
-**Casa** is a home dashboard panel for Home Assistant, built for desktop and phone: live solar, battery and grid flow, Hidroelectrica (Romania) bills, thermostats, a boiler room view (heat pump, gas boiler, buffer and hot-water tanks), outdoor lights, air conditioning, an OverDrive car card, daily charts with Today / Yesterday, a 12-month balance in lei from your import and export prices, and a weather pop-up with Clock Weather Card (if installed). Everything is configured from the UI (Settings → Devices & services → Add integration → Casa). Install through HACS as a custom repository (type Integration) or copy `custom_components/casa_dashboard` to your config folder. Romanian and English, switchable on the page. MIT licensed.
+**Casa** is a home dashboard panel for Home Assistant, built for desktop and phone: live solar, battery and grid flow, Hidroelectrica (Romania) and other utility bills, thermostats, a boiler room view (heat pump, gas boiler, buffer and hot-water tanks), outdoor lights, air conditioning, dehumidifiers, metered appliances, a Dreame robot vacuum card, an OverDrive car card, daily charts with Today / Yesterday, a 12-month balance in lei from your import and export prices, and a weather pop-up with Clock Weather Card (if installed). Everything is configured from the UI (Settings → Devices & services → Add integration → Casa). Install through HACS as a custom repository (type Integration) or copy `custom_components/casa_dashboard` to your config folder. Romanian and English, switchable on the page. MIT licensed.

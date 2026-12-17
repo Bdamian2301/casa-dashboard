@@ -49,11 +49,13 @@
           "forecast_rest": "Prognoză: rămas azi",
           "forecast_tomorrow": "Prognoză: mâine",
           "price_import": "Preț import (lei/kWh)",
-          "price_export": "Preț export (lei/kWh)"
+          "price_export": "Preț export (lei/kWh)",
+          "bal_extra": "Luni anterioare (bilanț)"
         },
         "data_description": {
           "price_import": "Cât plătești pe kWh luat din rețea, cu TVA. Pentru bilanțul lunar; 0 = bilanțul nu se afișează.",
-          "price_export": "Cât primești (sau ți se compensează) pe kWh trimis în rețea."
+          "price_export": "Cât primești (sau ți se compensează) pe kWh trimis în rețea.",
+          "bal_extra": "Lunile pe care HA nu le are în statistici, câte una pe rând, din aplicația Deye: 2026-09 = produs 1888.8, consum 852, import 12.9, export 1010 (kWh). Lunile pe care HA le are se iau din HA."
         }
       },
       "heating": {
@@ -81,20 +83,30 @@
         "description": "Ultimul pas.",
         "data": {
           "hidro": "Contracte Hidroelectrica",
+          "bills": "Alte facturi",
           "devices": "Dispozitive urmărite",
           "alert_soc": "Alertă când bateria scade sub",
           "alert_puffer": "Alertă când puffer-ul scade sub",
           "car": "Mașina (OverDrive)",
           "car_name": "Numele mașinii",
           "lights": "Lumini exterior",
-          "ac": "Aer condiționat"
+          "ac": "Aer condiționat",
+          "dehum": "Dezumidificatoare",
+          "loads": "Consumatori",
+          "robot": "Robot aspirator (Dreame)",
+          "robot_name": "Nume robot"
         },
         "data_description": {
           "hidro": "Câte unul pe linie: nume = număr contract. Exemplu: Acasă = 8001234567",
+          "bills": "Câte una pe linie: nume = senzorul „De plată” al contului (de ex. din Utilități România); scadența, ultima factură și link-ul PDF se citesc din senzorii de lângă el. Exemplu: Gaz = sensor.premier_energy_acasa_de_plata",
           "devices": "Câte unul pe linie: nume = entitate. Cele indisponibile apar cu roșu după 5 minute.",
           "car": "Identificatorul dispozitivului OverDrive, de exemplu overdrive_123456 (îl găsești în ID-urile entităților). Gol = fără cardul mașinii.",
-          "lights": "Câte una pe linie: nume = entitate (switch sau light). Exemplu: Foișor = switch.foisor. Automatizarea apus / răsărit vine din pachetul lumini_exterior.yaml.",
-          "ac": "Câte unul pe linie: nume = entitate climate. Exemplu: Aer parter = climate.ac_parter"
+          "lights": "Câte una pe linie: nume = entitate (switch sau light). Exemplu: Foișor = switch.lumini_foisor. Automatizarea apus / răsărit vine din pachetul lumini_exterior.yaml.",
+          "ac": "Câte unul pe linie: nume = entitate climate, opțional și senzorii de putere și energie ai prizei. Exemplu: AC Parter = climate.ac_parter = sensor.priza_ac_power = sensor.priza_ac_energy",
+          "dehum": "Câte unul pe linie: nume = entitate humidifier, apoi helperii lui în orice ordine: modul (input_select), motivul (input_text), umiditatea țintă (input_number), intervalele de program ca perechi pornire și oprire (input_datetime), alarmele (binary_sensor, de ex. rezervor plin). Exemplu: Dezumidificator = humidifier.senso_25 = input_select.dezumidificator_mod = input_text.dezumidificator_motiv = input_number.dezumidificator_tinta = input_datetime.dezumidificator_start = input_datetime.dezumidificator_stop = binary_sensor.senso_25_tank_full",
+          "loads": "Câte unul pe linie: nume = priza (switch), senzorii ei de putere și energie, opțional un senzor de stare și pragul în W peste care rulează. Exemplu: Uscător rufe = switch.priza_uscator = sensor.priza_uscator_power = sensor.priza_uscator_energy = sensor.uscator_rufe_stare = 250 W",
+          "robot": "Entitatea Dreame Vacuum, de ex. vacuum.robot_aspirator (sau doar robot_aspirator). Gol = fără card robot.",
+          "robot_name": "Numele afișat pe card, de ex. Robot."
         }
       }
     }
@@ -146,11 +158,13 @@
           "forecast_rest": "Prognoză: rămas azi",
           "forecast_tomorrow": "Prognoză: mâine",
           "price_import": "Preț import (lei/kWh)",
-          "price_export": "Preț export (lei/kWh)"
+          "price_export": "Preț export (lei/kWh)",
+          "bal_extra": "Luni anterioare (bilanț)"
         },
         "data_description": {
           "price_import": "Cât plătești pe kWh luat din rețea, cu TVA. Pentru bilanțul lunar; 0 = bilanțul nu se afișează.",
-          "price_export": "Cât primești (sau ți se compensează) pe kWh trimis în rețea."
+          "price_export": "Cât primești (sau ți se compensează) pe kWh trimis în rețea.",
+          "bal_extra": "Lunile pe care HA nu le are în statistici, câte una pe rând, din aplicația Deye: 2026-09 = produs 1888.8, consum 852, import 12.9, export 1010 (kWh). Lunile pe care HA le are se iau din HA."
         }
       },
       "heating": {
@@ -178,20 +192,30 @@
         "description": "Ultimul pas.",
         "data": {
           "hidro": "Contracte Hidroelectrica",
+          "bills": "Alte facturi",
           "devices": "Dispozitive urmărite",
           "alert_soc": "Alertă când bateria scade sub",
           "alert_puffer": "Alertă când puffer-ul scade sub",
           "car": "Mașina (OverDrive)",
           "car_name": "Numele mașinii",
           "lights": "Lumini exterior",
-          "ac": "Aer condiționat"
+          "ac": "Aer condiționat",
+          "dehum": "Dezumidificatoare",
+          "loads": "Consumatori",
+          "robot": "Robot aspirator (Dreame)",
+          "robot_name": "Nume robot"
         },
         "data_description": {
           "hidro": "Câte unul pe linie: nume = număr contract. Exemplu: Acasă = 8001234567",
+          "bills": "Câte una pe linie: nume = senzorul „De plată” al contului (de ex. din Utilități România); scadența, ultima factură și link-ul PDF se citesc din senzorii de lângă el. Exemplu: Gaz = sensor.premier_energy_acasa_de_plata",
           "devices": "Câte unul pe linie: nume = entitate. Cele indisponibile apar cu roșu după 5 minute.",
           "car": "Identificatorul dispozitivului OverDrive, de exemplu overdrive_123456 (îl găsești în ID-urile entităților). Gol = fără cardul mașinii.",
-          "lights": "Câte una pe linie: nume = entitate (switch sau light). Exemplu: Foișor = switch.foisor. Automatizarea apus / răsărit vine din pachetul lumini_exterior.yaml.",
-          "ac": "Câte unul pe linie: nume = entitate climate. Exemplu: Aer parter = climate.ac_parter"
+          "lights": "Câte una pe linie: nume = entitate (switch sau light). Exemplu: Foișor = switch.lumini_foisor. Automatizarea apus / răsărit vine din pachetul lumini_exterior.yaml.",
+          "ac": "Câte unul pe linie: nume = entitate climate, opțional și senzorii de putere și energie ai prizei. Exemplu: AC Parter = climate.ac_parter = sensor.priza_ac_power = sensor.priza_ac_energy",
+          "dehum": "Câte unul pe linie: nume = entitate humidifier, apoi helperii lui în orice ordine: modul (input_select), motivul (input_text), umiditatea țintă (input_number), intervalele de program ca perechi pornire și oprire (input_datetime), alarmele (binary_sensor, de ex. rezervor plin). Exemplu: Dezumidificator = humidifier.senso_25 = input_select.dezumidificator_mod = input_text.dezumidificator_motiv = input_number.dezumidificator_tinta = input_datetime.dezumidificator_start = input_datetime.dezumidificator_stop = binary_sensor.senso_25_tank_full",
+          "loads": "Câte unul pe linie: nume = priza (switch), senzorii ei de putere și energie, opțional un senzor de stare și pragul în W peste care rulează. Exemplu: Uscător rufe = switch.priza_uscator = sensor.priza_uscator_power = sensor.priza_uscator_energy = sensor.uscator_rufe_stare = 250 W",
+          "robot": "Entitatea Dreame Vacuum, de ex. vacuum.robot_aspirator (sau doar robot_aspirator). Gol = fără card robot.",
+          "robot_name": "Numele afișat pe card, de ex. Robot."
         }
       }
     }

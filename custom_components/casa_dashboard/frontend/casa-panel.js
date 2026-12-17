@@ -4,7 +4,7 @@
  * Author: Bogdan Damian. SPDX-License-Identifier: MIT
  */
 (() => {
-const VERSION = '0.24.2';
+const VERSION = '0.36.1';
 const CAR_CONTROLS = false;
 
 const CSS = `
@@ -53,7 +53,7 @@ button:focus-visible{outline:2px solid var(--grid);outline-offset:2px;border-rad
 
 /* grid of cards */
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:18px;
-  grid-template-areas:"flow flow flow flow flow flow bill bill bill bill bill bill" "flow flow flow flow flow flow dev dev dev dev dev dev" "cl cl cl cl cl cl cr cr cr cr cr cr" "gr gr gr gr gr gr gr gr gr gr gr gr" "bal bal bal bal bal bal bal bal bal bal bal bal"}
+  grid-template-areas:"cl cl cl cl cl cl cr cr cr cr cr cr" "gr gr gr gr gr gr gr gr gr gr gr gr" "bal bal bal bal bal bal bal bal bal bal bal bal"}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
 .card h2{margin:0 0 14px;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
 .card h2 svg{width:21px;height:21px;flex:none;color:var(--mut)}
@@ -89,6 +89,48 @@ button:focus-visible{outline:2px solid var(--grid);outline-offset:2px;border-rad
 .fsvg .hub{fill:var(--line)}
 .wxm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(8,10,12,.5);backdrop-filter:blur(3px)}
 .wxm[hidden]{display:none}
+.chips.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.wxp.ivp{width:min(760px,100%);padding:18px 18px 16px}.ivp h3{margin:0 40px 2px 0;font-size:18px;display:flex;gap:8px;align-items:center}.ivp h3 svg{width:20px;height:20px;color:var(--grid)}
+.ivp .sub{color:var(--mut);font-size:12.5px;margin:0 0 12px}
+.ivs{margin-top:14px;padding:12px;border-radius:16px;background:var(--card2)}.ivs h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ivs h4 small{color:var(--mut);font-weight:500;font-size:12px}
+.ivt{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}.ivt th:nth-child(1){width:22px}.ivt th:nth-child(2),.ivt th:nth-child(3){width:52px}.ivt th:nth-child(5){width:52px}.ivt th:nth-child(7){width:70px}.ivt th{color:var(--mut);font-weight:600;text-align:left;padding:4px 4px}.ivt td{padding:3px 4px}.ivt tr.now td{background:color-mix(in srgb,var(--grid) 14%,transparent)}.ivt tr.now td:first-child{border-radius:8px 0 0 8px}.ivt tr.now td:last-child{border-radius:0 8px 8px 0}
+.ivp input,.ivp select{width:100%;min-width:0;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.ivp input.chg,.ivp select.chg{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun)}
+.ivr{display:grid;grid-template-columns:1fr minmax(90px,140px);gap:6px 10px;align-items:center;font-size:13px}.ivr>span{color:var(--ink)}.ivr>span small{display:block;color:var(--mut);font-size:11.5px}
+.ivb{display:flex;gap:6px;flex-wrap:wrap}.ivb button{flex:1 1 auto;min-height:32px;padding:0 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink)}.ivb button.on{background:var(--grid);border-color:var(--grid);color:#fff}.ivb button.chg{outline:2px solid var(--sun)}
+.tgl{width:40px;height:22px;border-radius:11px;background:var(--line);position:relative;padding:0;vertical-align:middle}.tgl i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}.tgl.on{background:var(--grid)}.tgl.on i{left:21px}.tgl.chg{outline:2px solid var(--sun);outline-offset:1px}.tgl:disabled{opacity:.5}
+.ivt td.ive{color:var(--mut)}.rpt{table-layout:auto}.rpt th{width:auto!important;white-space:nowrap}.rpt td:first-child{white-space:nowrap}#rpm .wxp.ivp{width:min(560px,100%)}.rpt th:not(:first-child),.rpt td:not(:first-child){text-align:right}.rpt td{padding:7px 4px;border-top:1px solid var(--line)}.ivh{margin:8px 0 0;color:var(--mut);font-size:11.5px}
+.ivf{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}.ivf p{margin:0 auto 0 0;color:var(--mut);font-size:12.5px}.ivf p.err{color:var(--bad)}
+.ivf button{min-height:38px;padding:0 16px;border-radius:12px;font-weight:800;background:var(--card2);color:var(--ink)}.ivf button.go{background:var(--grid);color:#fff}.ivf button.go.cf{background:var(--sun);color:#111}.ivf button:disabled{opacity:.45}
+@media (max-width:760px){.chips.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.chips.c5 .chip:last-child{grid-column:span 2}.ivp{padding:14px 10px}.ivt th:nth-child(1){width:14px}.ivt th:nth-child(2),.ivt th:nth-child(3){width:44px}.ivt th:nth-child(5){width:40px}.ivt th:nth-child(7){width:46px}.tgl{width:36px}.tgl.on i{left:17px}.ivt td{padding:3px 2px}.ivt input,.ivt select{padding:5px 4px;font-size:12px}.ivt input[type=time]::-webkit-calendar-picker-indicator{display:none}}
+.thp{width:min(680px,100%)!important}
+.tht{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:center;margin-top:6px}
+.thdl{position:relative;width:280px;height:270px}.thd{position:absolute;inset:0;width:280px;height:262px}
+.thd .trk{fill:none;stroke:var(--line);stroke-width:15;stroke-linecap:round}.thd .val{fill:none;stroke:url(#thg);stroke-width:15;stroke-linecap:round}
+.thd .sp{fill:#fff;stroke:var(--heat);stroke-width:4}.thd .cu{fill:var(--sun)}
+.thm{position:absolute;inset:0 0 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none}
+.thm b{font-size:54px;font-weight:800;line-height:1.05;letter-spacing:-.02em}.thm b sup{font-size:20px;font-weight:600;margin-left:2px}
+.thm>span:last-child{font-size:14px;color:var(--mut);margin-top:8px}.thm>span:last-child b{font-size:14px;color:var(--ink);letter-spacing:0}
+.ths2{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}.ths2.heating{color:var(--heat)}
+.thpm{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:64px}
+.thpm button{width:52px;height:52px;border-radius:50%;background:var(--card2);color:var(--ink);font-size:26px;font-weight:700;display:grid;place-items:center}.thpm button:disabled{opacity:.4}
+.thi{display:grid;gap:10px}.tic{background:var(--card2);border-radius:14px;padding:10px 14px}.tic span{display:block;font-size:12.5px;color:var(--mut)}.tic b{font-size:18px}.tic small{color:var(--mut)}
+.tic b.wrn{color:var(--sun)}.tic b.cold{color:var(--grid)}
+.thmd{display:flex;gap:6px}.thmd button{flex:1;display:grid;place-items:center;text-align:center;height:38px;border-radius:10px;background:var(--card2);color:var(--ink);font-weight:700;font-size:13px}.thmd button.sel{background:var(--heat);color:#fff}
+.thmo{justify-self:start;color:var(--mut);font-size:12.5px;padding:2px 0}
+.thch{margin-top:14px;background:var(--card2);border-radius:16px;padding:10px 12px 8px}.thch h4{margin:0 0 6px;font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;font-weight:600}.thch h4 i{font-style:normal}.thch .thb{color:var(--heat);opacity:.8}
+.thsv{position:relative;height:130px;margin-left:26px}.thsv svg{width:100%;height:100%;display:block;overflow:visible}
+.thsv .gl{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}.thsv .hb{fill:var(--heat);opacity:.16}
+.thsv .ar{fill:var(--heat);opacity:.06}.thsv .ln{fill:none;stroke:var(--heat);stroke-width:2;vector-effect:non-scaling-stroke}.thsv .st{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:5 4;opacity:.6;vector-effect:non-scaling-stroke}
+.thsv .yl{position:absolute;left:-26px;transform:translateY(-50%);font-size:10.5px;color:var(--mut)}
+.thx{position:relative;height:16px;margin:4px 0 0 26px;font-size:10.5px;color:var(--mut)}.thx span{position:absolute;transform:translateX(-50%);white-space:nowrap}.thx span:last-child{transform:translateX(-100%)}.thx span.z{transform:none}
+@media (max-width:620px){.tht{grid-template-columns:minmax(0,1fr)}.thdl{margin:0 auto}.thi{grid-template-columns:repeat(2,minmax(0,1fr))}.thi .tic:first-child,.thmd,.thmo{grid-column:1/-1}}
+.cna{margin-top:10px;background:var(--card2);border-radius:16px;padding:12px 14px}.cna .cnt{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:15px}.cna .cnt span{margin-right:auto}.cna .cnt small{color:var(--mut);font-weight:400;font-size:13px}.cna .note{margin:6px 0 0}.cna h4{margin:0 0 8px;font-size:12.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.cnr{display:grid;grid-template-columns:minmax(0,1fr) 86px 92px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.cnr b{text-align:right;font-weight:700}.cnr .n{position:relative;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:5px}
+.cnr .n i{position:absolute;left:0;bottom:0;height:3px;border-radius:2px;background:var(--sun);opacity:.8}.cnr:not(.on) b:first-of-type{color:var(--mut)}
+.cnh{border-top:0;padding-top:0;font-size:11.5px;color:var(--mut)}.cnh span{text-align:right}.cnh span:first-child{text-align:left}
+.cnt{font-weight:800}.cnt span{font-weight:800}.cnr.cnt b{color:var(--ink)}
 .wxp{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .wxp .empty{padding:36px 24px 8px;text-align:center}
 .wxx{position:absolute;z-index:2;top:10px;right:10px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--ink);font-size:16px}
@@ -162,10 +204,12 @@ button:focus-visible{outline:2px solid var(--grid);outline-offset:2px;border-rad
 /* bill and devices */
 .bills{display:grid;gap:14px}.b1+.b1{border-top:1px solid var(--line);padding-top:14px}
 .bh{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}.bh b{font-size:15px}.bh span{margin-left:auto;font-size:12.5px;color:var(--mut)}
+.bpdf{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--grid);text-decoration:none}.bpdf:hover{text-decoration:underline}
 .big{font-size:clamp(24px,2.6vw,30px);font-weight:800;line-height:1.1}
-.ok{color:var(--bat)}.due{color:var(--heat)}
+.ok{color:var(--bat)}.due{color:var(--heat)}.soon{color:var(--sun)}.over{color:var(--bad)}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin-top:12px;font-size:14px}
 .kv span{color:var(--mut)}.kv b{font-weight:600;text-align:right}
+.kv b.pcred{color:var(--bat);font-weight:800}
 .bal{grid-area:bal}.bal[hidden]{display:none}
 .bsum{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin:4px 0 14px}.bsum .big{font-size:30px;font-weight:800;color:var(--good,#1fa463)}.bsum span{color:var(--mut);font-size:14px}.bsum b{color:var(--ink)}
 .btw{overflow-x:auto}.btb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
@@ -194,11 +238,21 @@ button:focus-visible{outline:2px solid var(--grid);outline-offset:2px;border-rad
 .gb .tip div{display:flex;align-items:center;gap:6px;white-space:nowrap}.gb .tip div b{margin-left:auto;padding-left:10px}.gb .tip i{width:9px;height:9px;border-radius:2px;background:var(--c)}
 .gb .tip .tt{color:var(--mut);margin-bottom:3px}
 .gb .hit{position:absolute;inset:0;touch-action:pan-y;cursor:crosshair}
-.gtl{margin:24px 0 0 38px;display:grid;gap:4px}.gtl div{position:relative;height:18px;border-radius:5px;background:var(--bg);overflow:hidden}
+.gtl{margin:24px 0 0 38px;display:grid;gap:4px;position:relative;--prg:#8f7cf7;touch-action:pan-y}
+.gtl .tlc{position:absolute;top:-4px;bottom:-4px;width:1px;margin:0;background:var(--ink);opacity:.55;z-index:2;pointer-events:none}
+.gtl .tlt{position:absolute;bottom:calc(100% + 6px);z-index:3;margin:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;display:flex;flex-direction:column;gap:2px;min-width:110px;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+.gtl .tlt b{color:var(--mut);font-weight:600}.gtl .tlt i{font-style:normal;display:flex;align-items:center;gap:6px}.gtl .tlt i::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}.gtl .tlt i.no{color:var(--mut)}.gtl .tlt i.no::before{display:none}
+.gtl .tlc[hidden],.gtl .tlt[hidden]{display:none}.gtl div{position:relative;height:18px;border-radius:5px;background:var(--bg);overflow:hidden}
 .gtl div span{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--c);opacity:.85}
+.gtl div span.hz{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 7px);opacity:.5;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,transparent)}
 .gtl div em{position:absolute;left:6px;top:0;z-index:1;font-style:normal;font-size:11px;font-weight:600;line-height:18px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8);white-space:nowrap}
 @media (max-width:1000px){.gcs{grid-template-columns:minmax(0,1fr)}}
+.cns{grid-area:cns}.cns[hidden]{display:none}.cns .acp{margin:0}.acu.gata .hd em{color:var(--good,#1fa463)}
+.dhm{grid-area:dhm}.dhm[hidden]{display:none}.dhm .cmsg:empty{display:none}.dhm .tm{margin-top:0}.dhm .acp{margin:0}
+.dhal{display:flex;flex-wrap:wrap;gap:6px}.dhal span{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad);font-size:12.5px;font-weight:700}
 .acs{grid-area:acs}.acs .cmsg:empty{display:none}.acs[hidden]{display:none}
+.acp:empty{display:none}.acp{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px;margin:-2px 0 8px}.acp svg{width:15px;height:15px;color:var(--sun)}.acp b{color:var(--ink)}
+.eqp svg{width:12px;height:12px;color:var(--sun);vertical-align:-1px;margin-right:3px}.eqp b{color:var(--ink)}
 .acu{padding:12px;border-radius:16px;background:var(--card2);display:grid;gap:10px}.acu+.acu{margin-top:10px}
 .acu .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.acu .hd b{font-size:15px}.acu .hd em{font-style:normal;font-weight:800;font-size:17px}
 .acu .hd span{color:var(--mut);font-size:13px}.acu.on .hd em{color:var(--grid)}.acu.on.heat .hd em{color:var(--heat)}
@@ -258,6 +312,7 @@ button:focus-visible{outline:2px solid var(--grid);outline-offset:2px;border-rad
 .pr.run{background:color-mix(in srgb,var(--heat) 12%,var(--card2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--heat) 45%,transparent)}
 .pr.run em{background:var(--heat);color:#fff}
 .pr.off{opacity:.7}
+.pr.skp em{background:color-mix(in srgb,var(--sun) 22%,transparent);color:var(--sun)}
 .hint{margin:10px 0 0;font-size:12.5px;color:var(--mut);text-align:center}
 .pe{display:grid;gap:10px}.pe[hidden]{display:none}
 .pe1{padding:12px;border-radius:14px;background:var(--card2)}
@@ -317,6 +372,12 @@ button:focus-visible{outline:2px solid var(--grid);outline-offset:2px;border-rad
 .lv button.on{background:var(--heat);border-color:var(--heat);color:#fff}
 .lv button.on.z{background:var(--line);border-color:var(--mut);color:var(--ink)}
 .lv.vent button.on:not(.z){background:var(--grid);border-color:var(--grid)}
+.rbe{color:var(--bad);font-weight:700}.rbb{display:flex;gap:8px;flex-wrap:wrap}.rbb button{padding:9px 16px;border-radius:12px;background:var(--bg);font-weight:700;font-size:14px}.rbb button.pri{background:var(--grid);color:#fff}.rbb button:disabled{opacity:.4}
+.rbs{margin-top:10px;background:var(--card2);border-radius:16px;padding:12px 14px}.rbs h4{margin:0 0 8px;font-size:12.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.rbr{display:flex;flex-wrap:wrap;gap:8px}.rbr button{padding:8px 14px;border-radius:12px;background:var(--bg);font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:flex-start}.rbr button.on{color:var(--grid)}.rbr button.pend{outline:2px solid var(--grid)}.rbr small{font-size:11px;color:var(--mut);font-weight:500}
+.rbt{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 16px;font-size:14px}.rbt div{display:flex;justify-content:space-between;gap:8px}.rbt span{color:var(--mut)}
+.rbc{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px;padding:3px 0}.rbc span{color:var(--mut)}.rbc i{height:6px;border-radius:3px;background:var(--bg);overflow:hidden}.rbc u{display:block;height:100%;background:var(--good,#2a9d5c)}.rbc.warn u{background:var(--sun)}.rbc.bad u{background:var(--bad)}.rbc b{text-align:right}
+.rbm{margin-top:10px;background:var(--card2);border-radius:16px;padding:8px;text-align:center}.rbm img{max-width:100%;max-height:420px;border-radius:10px}
 .cmsg{margin:8px 0 0;font-size:12.5px;color:var(--mut);min-height:1em}.cmsg.err{color:var(--bad)}
 @media (max-width:900px){.cc{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.seat{grid-template-columns:minmax(0,6.6em) minmax(0,1fr);gap:6px}.seat>span{font-size:12.5px}}
@@ -327,7 +388,7 @@ footer{margin-top:22px;text-align:center;font-size:12.5px;color:var(--mut)}
 
 @media (max-width:1000px){.rm{grid-template-columns:120px minmax(0,1fr)}.rm.two{grid-template-columns:190px minmax(0,1fr)}}
 @media (max-width:760px){
-  .grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"flow" "bill" "heat" "room" "prog" "lit" "acs" "car" "dev" "gr" "bal";gap:12px}.col{display:contents}
+  .grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"flow" "bill" "heat" "room" "prog" "lit" "acs" "car" "dhm" "cns" "dev" "gr" "bal";gap:12px}.col{display:contents}
   .hero{height:190px}
   .chips{--home:inherit;position:static;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 clamp(12px,2.4vw,28px);margin-top:12px;gap:8px}
   .chip{background:var(--card);color:var(--ink);border-color:var(--line);backdrop-filter:none}
@@ -335,6 +396,16 @@ footer{margin-top:22px;text-align:center;font-size:12.5px;color:var(--mut)}
   /* phone: tiles; a card opens as a sheet from the bottom */
   .grid{display:block}
   .mts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .grid .card{display:none}
+  .grid .card.mo{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:6px 14px calc(18px + env(safe-area-inset-bottom));animation:up .24s ease-out;transition:transform .2s}
+  .grid .card.mo::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 6px}
+  .grid .card.mo>h2{position:sticky;top:-6px;z-index:3;background:var(--card);margin:0 -14px 10px;padding:8px 14px}
+  .mx{display:grid;place-items:center;margin-left:8px;width:32px;height:32px;border-radius:50%;background:var(--card2);color:var(--ink);font-size:18px;line-height:1;flex:none}
+  .scrim{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.55);animation:fade .2s}
+  .scrim[hidden]{display:none}
+}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}@keyframes fade{from{opacity:0}}
+/* tiles on every screen: one button per card; on wide screens the card opens as a centred window */
   .mb{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:96px;padding:11px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left;color:var(--ink);--t:var(--mut)}
   .mb[hidden]{display:none}
   .mb .mh{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;color:var(--t);font-weight:600}
@@ -347,16 +418,21 @@ footer{margin-top:22px;text-align:center;font-size:12.5px;color:var(--mut)}
   .mb.s-good{--t:var(--bat)}
   .mb.s-bad{--t:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
   .mb.s-hot b,.mb.s-lit b,.mb.s-cool b,.mb.s-bad b,.mb.s-good b{color:var(--t)}
+@media (min-width:761px){
+  .grid{display:block}.col{display:contents}
+  .mts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .mb{min-height:112px;padding:14px 16px;cursor:pointer;transition:transform .12s,border-color .12s}
+  .mb:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--t) 55%,var(--line))}
+  .mb .mh{font-size:13.5px}.mb b{font-size:24px}.mb small{font-size:12.5px}
   .grid .card{display:none}
-  .grid .card.mo{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:6px 14px calc(18px + env(safe-area-inset-bottom));animation:up .24s ease-out;transition:transform .2s}
-  .grid .card.mo::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 6px}
-  .grid .card.mo>h2{position:sticky;top:-6px;z-index:3;background:var(--card);margin:0 -14px 10px;padding:8px 14px}
-  .mx{display:grid;place-items:center;margin-left:8px;width:32px;height:32px;border-radius:50%;background:var(--card2);color:var(--ink);font-size:18px;line-height:1;flex:none}
+  .grid .card.mo{display:block;position:fixed;inset:0;margin:auto;z-index:20;width:min(980px,94vw);height:fit-content;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;border-radius:22px;padding:0 22px 22px;box-shadow:0 24px 70px rgba(0,0,0,.5);animation:pop .18s ease-out}
+  .grid .card.gr.mo,.grid .card.bal.mo{width:min(1240px,96vw)}
+  .grid .card.mo>h2{position:sticky;top:0;z-index:3;background:var(--card);margin:0 -22px 12px;padding:16px 22px 10px}
+  .mx{display:grid;place-items:center;margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--card2);color:var(--ink);font-size:19px;line-height:1;flex:none;cursor:pointer}
   .scrim{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.55);animation:fade .2s}
   .scrim[hidden]{display:none}
 }
-@keyframes up{from{transform:translateY(100%)}to{transform:none}}@keyframes fade{from{opacity:0}}
-@media (min-width:761px){.mts,.scrim,.mx{display:none}}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
 @media (max-width:600px){.lang button{min-width:32px;height:28px}.wx{flex-direction:column;align-items:flex-end;gap:6px;padding:6px 10px}.wx .fc{border:0;margin:0;padding:0;gap:10px}.wn b{font-size:17px}}
 @media (max-width:480px){.legend{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.ths,.meta{gap:8px}.th{padding:12px}.rm,.rm.two{grid-template-columns:minmax(0,1fr)}.tank{flex-direction:row;gap:14px;text-align:left}.tank .vs{width:46px;min-height:96px;flex:none;margin:0}
@@ -372,13 +448,13 @@ const T = {
   ro: {
     home: 'Acasă', menu: 'Meniu', solar: 'Solar', load: 'Casa consumă', battery: 'Baterie', grid: 'Rețea',
     gridImport: 'Rețea · import', gridExport: 'Rețea · export', charging: (w) => `Se încarcă · ${w}`, discharging: (w) => `Se descarcă · ${w}`,
-    thermostats: 'Termostate', energyNow: 'Energie acum', boilerRoom: 'Camera tehnică', bill: 'Factura de curent', devices: 'Dispozitive', close: 'Închide', down: (n) => (n === 1 ? '1 căzut' : `${n} căzute`), lights: 'Lumini exterior', charts: 'Grafice', last24: 'ultimele 24 h', gToday: 'Azi', gYest: 'Ieri', gEnergy: 'Energie', gCons: 'Consum', gGrid: 'Rețea', gSolar: 'Solar', gBat: 'Baterie', gSoc: 'Baterie (SOC)', gVolt: 'Tensiune rețea', gLimit: 'prag 253 V',
-    gTanks: 'Puffer și ACM', gTemp: 'Temperatură', gSet: 'Setat', gHeatOn: 'încălzește', gEquip: 'Echipamente', tChartsSub: 'energie, temperaturi', tAll: 'Achitat', tAllSub: 'toate facturile', tActive: 'active', tIdle: 'Repaus', tRuns: 'Rulează', acTitle: 'Aer condiționat', acRoom: (t) => `în cameră ${t}`, acMode: 'Mod', acFan: 'Ventilator', acOn: (n) => n ? `${n} pornit${n > 1 ? 'e' : ''}` : 'oprit',
+    thermostats: 'Termostate', energyNow: 'Energie acum', boilerRoom: 'Camera tehnică', bill: 'Factura de curent', devices: 'Dispozitive', close: 'Închide', down: (n) => (n === 1 ? '1 căzut' : `${n} căzute`), lights: 'Lumini exterior', charts: 'Grafice', last24: 'ultimele 24 h', gToday: 'Azi', gYest: 'Ieri', gDevs: 'Consum echipamente', gEnergy: 'Energie', gCons: 'Consum', gGrid: 'Rețea', gSolar: 'Solar', gBat: 'Baterie', gSoc: 'Baterie (SOC)', gVolt: 'Tensiune rețea', gLimit: 'prag 253 V',
+    gTanks: 'Puffer și ACM', gProg: 'Program fix', tlNone: 'nimic pornit', gTemp: 'Temperatură', gSet: 'Setat', gHeatOn: 'încălzește', gEquip: 'Echipamente', tChartsSub: 'energie, temperaturi', tAll: 'Achitat', tAllSub: 'toate facturile', tActive: 'active', tIdle: 'Repaus', tRuns: 'Rulează', acTitle: 'Aer condiționat', acNow: 'acum', acToday: 'azi', acRoom: (t) => `în cameră ${t}`, acMode: 'Mod', acFan: 'Ventilator', dhTitle: 'Dezumidificator', dhTarget: 'Umiditate țintă', dhNow: (h) => `umiditate ${h} %`, dhWin: (i) => `Interval ${i}`, dhOn: 'Usucă', dhOff: 'Oprit', dhModes: { Auto: 'Auto', On: 'Pornit', Off: 'Oprit' }, acOn: (n) => n ? `${n} pornit${n > 1 ? 'e' : ''}` : 'oprit', acPlugOff: 'Priză oprită', ivTitle: 'Invertor', ivSub: 'Valorile citite acum din invertor. Modificările se scriu doar când apeși Salvează și confirmi.', ivTou: 'Program pe ore (Time of Use)', ivTouHint: 'Ora de final e startul programului următor. Rețea = încarcă bateria din rețea până la Batt %; în rest bateria nu coboară sub Batt %.', ivFrom: 'Start', ivTo: 'Până', ivGridS: 'Rețea', ivPow: 'Putere W', ivChg: 'Încărcare', ivGrid: 'Încărcare din rețea', ivGridOn: 'Încărcare baterie din rețea', ivGridA: 'Curent de încărcare', ivGridStart: 'Pornește sub', ivGridStartH: 'încarcă din rețea când bateria scade sub', ivBat: 'Baterie', ivLow: 'Baterie descărcată (Low)', ivLowH: 'sub acest prag invertorul ia din rețea', ivRestart: 'Repornire descărcare', ivShut: 'Oprire (Shutdown)', ivMaxC: 'Curent max. încărcare', ivMaxD: 'Curent max. descărcare', ivMode: 'Mod de lucru', ivWork: 'Mod de lucru', ivPattern: 'Prioritate energie', ivSell: 'Export surplus (Solar Sell)', ivMaxSell: 'Max Sell Power', ivMaxSellH: 'puterea maximă trimisă în rețea', ivMaxSolar: 'Max Solar Power', ivMaxSolarH: 'limita puterii luate din panouri', ivZero: 'Putere zero export', ivOn: 'Pornit', ivOff: 'Oprit', ivTouOff: 'TOU oprit', ivGridChg: 'încarcă din rețea', ivPending: (n) => `${n} modificar${n === 1 ? 'e' : 'i'} nesalvat${n === 1 ? 'ă' : 'e'}`, ivNoChg: 'Nicio modificare', ivAdmin: 'Doar un administrator poate modifica setările.', ivUndo: 'Renunță', ivSave: 'Salvează în invertor', ivConfirm: (n) => `Confirmă (${n})`, ivSure: 'Apasă încă o dată ca să scrii în invertor.', ivSaving: 'Se scrie…', ivDone: 'Salvat în invertor.', ivFail: (x) => `Nu s-a putut scrie: ${x}`, ivOver: (m) => `valoarea din invertor e peste limita integrării (${m}); se schimbă din Deye Cloud`, ivSigned: 'valoare negativă citită greșit de integrare; se schimbă doar din invertor sau Deye Cloud', cnAll: 'Toți consumatorii măsurați', cnTotal: 'Total măsurat', cnShare: (a, b, p) => `Măsurat acum ${a} din ${b} consum casă (${p} %)`, cnsTitle: 'Consumatori', cnLast: (t) => `terminat la ${t}`, cnSince: (t) => `din ${t}`,
     hv: { off: 'Oprit', cool: 'Răcire', heat: 'Încălzire', auto: 'Auto', heat_cool: 'Auto', dry: 'Uscare', fan_only: 'Ventilație' },
     fanM: { auto: 'Auto', low: 'Mic', medium: 'Mediu', middle: 'Mediu', high: 'Mare', quiet: 'Silențios', turbo: 'Turbo' }, lAuto: 'Automat', lAutoOff: 'Automat oprit', lOnAt: (t) => `aprindere ${t}`, lOffAt: (t) => `stingere ${t}`, lAutoHint: 'apus / răsărit', lOn: (n, m) => `${n} din ${m} aprinse`, lToday: 'azi', lTomorrow: 'mâine',
     pickThermostats: 'Alege termostatele în opțiunile integrării.', pickEquipment: 'Alege echipamentele în opțiuni.',
     pickContracts: 'Scrie contractele în opțiuni.', pickDevices: 'Alege dispozitivele urmărite în opțiuni.',
-    weather: 'Vremea', balance: 'Bilanț lunar', balSub: 'ultimele 12 luni', balMonth: 'Lună', balProd: 'Produs', balCons: 'Consum', balImp: 'Import', balExp: 'Export', balCost: 'Cost net', balSave: 'Economie', balTotal: 'Total', balNow: 'economie luna asta', balNet: 'cost net rețea', balAuto: 'din surse proprii', balNote: (a, b) => `Cost net = import × ${a} − export × ${b} lei/kWh (fără abonament și taxe fixe). Economie = cât ai fi plătit pe tot consumul fără panouri, minus costul net.`, balNeed: 'Pentru bilanț alege senzorii „Import azi” și „Export azi” în Configurează → Energie azi.', balNoStats: 'Nu există statistici lunare pentru senzorii de import/export (trebuie să aibă state_class total_increasing).', balErr: (m) => `Bilanțul nu s-a putut încărca: ${m}`, tBalSub: (x) => `cost net ${x} lei`, wxMissing: 'Clock Weather Card nu e instalat (HACS → caută „Clock Weather Card”).', wxDetails: 'Detalii vreme', noBillData: 'Integrarea Hidroelectrica nu are date pentru acest contract acum.',
+    weather: 'Vremea', balance: 'Bilanț lunar', balSub: 'ultimele 12 luni', balMonth: 'Lună', balProd: 'Produs', balCons: 'Consum', balImp: 'Import', balExp: 'Export', balCost: 'Cost net', balSave: 'Economie', balTotal: 'Total', balManual: '* Lună introdusă manual (Configurează → Energia de azi).', balNow: 'economie luna asta', balNet: 'cost net rețea', balAuto: 'din surse proprii', balNote: (a, b) => `Cost net = import × ${a} − export × ${b} lei/kWh (fără abonament și taxe fixe). Economie = cât ai fi plătit pe tot consumul fără panouri, minus costul net.`, balNeed: 'Pentru bilanț alege senzorii „Import azi” și „Export azi” în Configurează → Energie azi.', balNoStats: 'Nu există statistici lunare pentru senzorii de import/export (trebuie să aibă state_class total_increasing).', balErr: (m) => `Bilanțul nu s-a putut încărca: ${m}`, tBalSub: (x) => `cost net ${x} lei`, wxMissing: 'Clock Weather Card nu e instalat (HACS → caută „Clock Weather Card”).', wxDetails: 'Detalii vreme', noBillData: 'Integrarea Hidroelectrica nu are date pentru acest contract acum.', credit: 'Credit prosumator', creditNote: (n, d) => `Estimat din ${n ?? '?'} ${n === 1 ? 'factură' : 'facturi'} de report${d ? ` · regularizare până la ${d}` : ''}`,
     puffer: 'Puffer', puffer24: 'Puffer · ultimele 24 h', acm: 'ACM', acm24: 'ACM · ultimele 24 h', temps24: 'Temperaturi · ultimele 24 h', ago24: 'acum 24 h', ago12: 'acum 12 h', now: 'acum',
     heatMode: 'Mod încălzire', heatDemand: 'Cerere căldură', modeError: (e) => `Nu am putut schimba modul: ${e}`,
     flow: 'Fluxul de energie', fSolar: 'solar', fInverter: 'invertor', fHouseT: 'Casa', fNow: 'consum acum', fToday: (x) => `azi ${x} kWh`, fHouse: 'casa', fBattery: 'baterie', fGrid: 'rețea', import: 'import', export: 'export', idleBat: 'în repaus',
@@ -390,12 +466,15 @@ const T = {
     zonesHeating: (n) => (n === 0 ? 'nicio zonă nu încălzește' : n === 1 ? '1 zonă încălzește' : `${n} zone încălzesc`),
     hot: 'cald', warm: 'călduț', cold: 'rece', unavail: 'indisponibil', noHistory: 'fără istoric', loading: 'se încarcă…',
     ranToday: (d) => `a mers ${d} azi`, notToday: 'nu a mers azi', running: (a, b) => `${a} din ${b} pornite`,
-    lastBill: 'Ultima factură', due: 'Scadență', unpaid: 'Neachitat',
+    rpTitle: 'Rezumat încălzire', rpAlert: (d) => `Rezumat încălzire · săptămâna până la ${d}`, rpDev: 'Echipament', rpStarts: 'Porniri', rpHours: 'Timp pornit', rpAvg: 'Medie/pornire', rpNone: 'Niciun echipament n-a pornit săptămâna aceasta.', rpOut: (t) => `exterior ${t} °C la final`, rpHint: 'Pentru analiza completă: Istoric → eticheta „Analiză încălzire” → ultimele 7 zile → Descarcă datele.', bills: 'Facturi', billSum: 'sold total facturi', billPaid: 'Achitat integral', billAhead: 'Plătit în avans – se scade din factura următoare', billDue: 'De plată', billIn: (n) => (n === 0 ? 'De plată – scadență azi' : `De plată – scadență în ${n} ${n === 1 ? 'zi' : 'zile'}`), billLate: (n) => `Restantă de ${n} ${n === 1 ? 'zi' : 'zile'}`, billFrom: 'din', viewBill: 'Vezi factura (PDF)', billTotal: (v) => `${v} de plată`, lastBill: 'Ultima factură', due: 'Scadență', unpaid: 'Neachitat',
     devOff: (n) => (n === 1 ? '1 indisponibil' : `${n} indisponibile`), allOnline: (n) => `toate ${n} online`,
     aDevOff: (x) => `${x} indisponibil`, aDevsOff: (n, x) => `${n} dispozitive indisponibile: ${x}`,
     aOverdue: (w, s) => `Factura ${w} e restantă · ${s}`, aDue: (w, d, s) => `Factura ${w}: scadență ${d === 0 ? 'azi' : d === 1 ? 'mâine' : `în ${d} zile`} · ${s}`,
     aBattery: (x) => `Baterie ${x} %`, aPuffer: (x) => `Puffer rece: ${x}°`, aRunning: (n, d) => `${n} · pornit de ${d}`,
     days: (n) => `${n} zile`, notConfigured: 'Casa nu e configurată',
+    cnLitOn: 'Pornit', rbTitle: 'Robot aspirator', rbSt: { cleaning: 'Curăță', docked: 'La bază', returning: 'Se întoarce', paused: 'Pauză', idle: 'Inactiv', error: 'Eroare' },
+    rbVal: { installed: 'montat', not_installed: 'lipsă', no_warning: 'ok', charging: 'se încarcă', charging_completed: 'încărcat', sleeping: 'în repaus', idle: 'inactiv', cleaning: 'curăță', returning: 'se întoarce', paused: 'pauză', building: 'cartografiază', washing: 'spală mopul', drying: 'usucă mopul', full: 'plin', empty: 'gol', normal: 'normal', ok: 'ok', no_water: 'fără apă' },
+    rbRoom: (r) => `în ${r}`, rbDone: 'gata', rbCharging: 'se încarcă', rbStart: 'Pornește', rbResume: 'Continuă', rbPause: 'Pauză', rbHome: 'Acasă', rbEmpty: 'Golește praful', rbRooms: 'Curăță o cameră', rbSure: 'apasă din nou', rbStation: 'Stație', rbClean: 'Apă curată', rbDirty: 'Apă murdară', rbBag: 'Sac praf', rbBase: 'Bază spălare', rbLow: 'Nivel apă', rbCons: 'Consumabile', rbMain: 'Perie principală', rbSide: 'Perie laterală', rbFilter: 'Filtru', rbSensor: 'Senzori', rbWheel: 'Roată', rbMop: 'Mop', rbMap: 'Hartă', rbSent: 'Comandă trimisă.', rbFail: (x) => `Nu s-a putut: ${x}`,
     carDef: 'Mașina', atHome: 'acasă', away: 'plecată', offline: 'fără conexiune', lastSeen: (h) => `ultima actualizare ${h}`,
     target: (x) => `țintă ${x} %`, ev: 'Electric', fuel: 'Benzină', locked: 'Încuiată', unlocked: 'Descuiată', doorsShut: 'Uși închise', doorOpen: 'Ușă deschisă',
     chargingKw: (x) => `Se încarcă · ${x}`, notCharging: 'Nu se încarcă', online: 'Conectată', tyres: 'Pneuri', fl: 'Față st.', fr: 'Față dr.', rl: 'Spate st.', rr: 'Spate dr.',
@@ -404,9 +483,9 @@ const T = {
     climate: 'Climatizare', climOn: 'Pornită', climOff: 'Oprită', turnOn: 'Pornește', turnOff: 'Oprește', preheat: 'Preîncălzire', preheatArm: 'Atinge din nou ca să pornești',
     preheatHint: 'climă, scaun șofer și volan', seats: 'Scaune și volan', drvHeat: 'Șofer · încălzire', drvVent: 'Șofer · ventilație', psgHeat: 'Pasager · încălzire', psgVent: 'Pasager · ventilație',
     inside: 'în mașină', wheel: 'Volan · încălzire', lockTitle: 'Încuietoare', tailTitle: 'Hayon', tOpen: 'Deschis', tClosed: 'Închis', tOpening: 'Se deschide…', tClosing: 'Se închide…', tDoOpen: 'Deschide', tArm: 'Atinge din nou ca să deschizi', tDoClose: 'Închide', tStop: 'Stop', doLock: 'Încuie', lkArm: 'Atinge din nou', doUnlock: 'Descuie', sent: 'Trimis, aștept confirmarea mașinii…', noConfirm: 'Nicio confirmare într-un minut. Verifică în aplicația BYD; poate mașina nu are semnal.', cmdErr: (e) => `Comanda nu a mers: ${e}`, lvOff: 'Oprit',
-    programs: 'Programe Wilo', weekdays: 'Luni–vineri', daily: 'Zilnic', pRunning: 'Rulează', pEnabled: 'Activat', pDisabled: 'Dezactivat',
+    programs: 'Programe Wilo', weekdays: 'Luni–vineri', daily: 'Zilnic', thDiff: 'Diferență față de setat', thAbove: (x) => `+${x} °C peste`, thBelow: (x) => `${x} °C sub`, thOk: 'la temperatura setată', thHum: 'Umiditate', thToday: 'Cerere de căldură azi', thStarts: (n) => (n === 1 ? '1 pornire' : `${n} porniri`), th24: 'Ultimele 24 de ore', thTodayCh: 'Azi, de la 00:00', thRoom: 'cameră', thSetL: 'setat', thHeatL: 'cere căldură', thMore: 'Detalii în Home Assistant', thSending: 'se trimite…', pRunning: 'Rulează', pSkipped: 'Sărit – nu e nevoie', pEarly: 'Oprit mai devreme', pEnabled: 'Activat', pDisabled: 'Dezactivat',
     tapToEdit: 'Atinge pentru a modifica programele', start: 'Început', end: 'Sfârșit', done: 'Gata',
-    runningNow: (n) => `rulează: ${n}`, nextAt: (n, d, h) => `următorul: ${n}, ${d} la ${h}`, noneEnabled: 'niciun program activat',
+    runningNow: (n) => `rulează: ${n}`, skippedNow: (n) => `sărit acum: ${n} (casa e caldă)`, nextAt: (n, d, h) => `următorul: ${n}, ${d} la ${h}`, noneEnabled: 'niciun program activat',
     todayW: 'azi', tomorrowW: 'mâine', badTime: 'Scrie ora ca 05:45 (de la 00:00 la 23:59).', sameTime: 'Începutul și sfârșitul nu pot fi la aceeași oră.', saveErr: (e) => `Nu am putut salva: ${e}`,
     wx: { 'clear-night': 'Senin', cloudy: 'Înnorat', fog: 'Ceață', hail: 'Grindină', lightning: 'Furtună', 'lightning-rainy': 'Furtună', partlycloudy: 'Parțial noros',
       pouring: 'Ploaie torențială', rainy: 'Ploaie', snowy: 'Ninsoare', 'snowy-rainy': 'Lapoviță', sunny: 'Însorit', windy: 'Vânt', 'windy-variant': 'Vânt', exceptional: 'Vreme extremă' },
@@ -416,13 +495,13 @@ const T = {
   en: {
     home: 'Home', menu: 'Menu', solar: 'Solar', load: 'House load', battery: 'Battery', grid: 'Grid',
     gridImport: 'Grid · import', gridExport: 'Grid · export', charging: (w) => `Charging · ${w}`, discharging: (w) => `Discharging · ${w}`,
-    thermostats: 'Thermostats', energyNow: 'Energy now', boilerRoom: 'Boiler room', bill: 'Electricity bill', devices: 'Devices', close: 'Close', down: (n) => `${n} down`, lights: 'Outdoor lights', charts: 'Charts', last24: 'last 24 h', gToday: 'Today', gYest: 'Yesterday', gEnergy: 'Energy', gCons: 'Load', gGrid: 'Grid', gSolar: 'Solar', gBat: 'Battery', gSoc: 'Battery (SOC)', gVolt: 'Grid voltage', gLimit: '253 V limit',
-    gTanks: 'Buffer and DHW', gTemp: 'Temperature', gSet: 'Set', gHeatOn: 'heating', gEquip: 'Equipment', tChartsSub: 'energy, temperatures', tAll: 'Paid', tAllSub: 'all bills', tActive: 'active', tIdle: 'Idle', tRuns: 'Running', acTitle: 'Air conditioning', acRoom: (t) => `room ${t}`, acMode: 'Mode', acFan: 'Fan', acOn: (n) => n ? `${n} on` : 'off',
+    thermostats: 'Thermostats', energyNow: 'Energy now', boilerRoom: 'Boiler room', bill: 'Electricity bill', devices: 'Devices', close: 'Close', down: (n) => `${n} down`, lights: 'Outdoor lights', charts: 'Charts', last24: 'last 24 h', gToday: 'Today', gYest: 'Yesterday', gDevs: 'Equipment power', gEnergy: 'Energy', gCons: 'Load', gGrid: 'Grid', gSolar: 'Solar', gBat: 'Battery', gSoc: 'Battery (SOC)', gVolt: 'Grid voltage', gLimit: '253 V limit',
+    gTanks: 'Buffer and DHW', gProg: 'Fixed program', tlNone: 'nothing on', gTemp: 'Temperature', gSet: 'Set', gHeatOn: 'heating', gEquip: 'Equipment', tChartsSub: 'energy, temperatures', tAll: 'Paid', tAllSub: 'all bills', tActive: 'active', tIdle: 'Idle', tRuns: 'Running', acTitle: 'Air conditioning', acNow: 'now', acToday: 'today', acRoom: (t) => `room ${t}`, acMode: 'Mode', acFan: 'Fan', dhTitle: 'Dehumidifier', dhTarget: 'Target humidity', dhNow: (h) => `humidity ${h} %`, dhWin: (i) => `Window ${i}`, dhOn: 'Drying', dhOff: 'Off', dhModes: { Auto: 'Auto', On: 'On', Off: 'Off' }, acOn: (n) => n ? `${n} on` : 'off', acPlugOff: 'Plug off', ivTitle: 'Inverter', ivSub: 'Values read from the inverter now. Changes are written only when you press Save and confirm.', ivTou: 'Time of Use', ivTouHint: 'The end time is the next program\'s start. Grid = charge the battery from the grid up to Batt %; otherwise the battery does not go below Batt %.', ivFrom: 'Start', ivTo: 'End', ivGridS: 'Grid', ivPow: 'Power W', ivChg: 'Charge', ivGrid: 'Grid charging', ivGridOn: 'Charge battery from grid', ivGridA: 'Charge current', ivGridStart: 'Start below', ivGridStartH: 'charges from the grid when the battery drops below', ivBat: 'Battery', ivLow: 'Battery low', ivLowH: 'below this the inverter uses the grid', ivRestart: 'Restart discharge', ivShut: 'Shutdown', ivMaxC: 'Max charge current', ivMaxD: 'Max discharge current', ivMode: 'Work mode', ivWork: 'Work mode', ivPattern: 'Energy priority', ivSell: 'Export surplus (Solar Sell)', ivMaxSell: 'Max Sell Power', ivMaxSellH: 'maximum power sent to the grid', ivMaxSolar: 'Max Solar Power', ivMaxSolarH: 'limit on power taken from the panels', ivZero: 'Zero export power', ivOn: 'On', ivOff: 'Off', ivTouOff: 'TOU off', ivGridChg: 'grid charging', ivPending: (n) => `${n} unsaved change${n === 1 ? '' : 's'}`, ivNoChg: 'No changes', ivAdmin: 'Only an administrator can change settings.', ivUndo: 'Discard', ivSave: 'Save to inverter', ivConfirm: (n) => `Confirm (${n})`, ivSure: 'Press again to write to the inverter.', ivSaving: 'Writing…', ivDone: 'Saved to inverter.', ivFail: (x) => `Could not write: ${x}`, ivOver: (m) => `the inverter value is above the integration limit (${m}); change it in Deye Cloud`, ivSigned: 'negative value misread by the integration; change it on the inverter or in Deye Cloud', cnAll: 'All measured devices', cnTotal: 'Total measured', cnShare: (a, b, p) => `Measured now ${a} of ${b} house load (${p} %)`, cnsTitle: 'Appliances', cnLast: (t) => `finished at ${t}`, cnSince: (t) => `since ${t}`,
     hv: { off: 'Off', cool: 'Cool', heat: 'Heat', auto: 'Auto', heat_cool: 'Auto', dry: 'Dry', fan_only: 'Fan' },
     fanM: { auto: 'Auto', low: 'Low', medium: 'Medium', middle: 'Medium', high: 'High', quiet: 'Quiet', turbo: 'Turbo' }, lAuto: 'Automatic', lAutoOff: 'Automatic off', lOnAt: (t) => `on ${t}`, lOffAt: (t) => `off ${t}`, lAutoHint: 'sunset / sunrise', lOn: (n, m) => `${n} of ${m} on`, lToday: 'today', lTomorrow: 'tomorrow',
     pickThermostats: 'Choose the thermostats in the integration options.', pickEquipment: 'Choose the equipment in the options.',
     pickContracts: 'Enter the contracts in the options.', pickDevices: 'Choose the watched devices in the options.',
-    weather: 'Weather', balance: 'Monthly balance', balSub: 'last 12 months', balMonth: 'Month', balProd: 'Produced', balCons: 'Used', balImp: 'Import', balExp: 'Export', balCost: 'Net cost', balSave: 'Saved', balTotal: 'Total', balNow: 'saved this month', balNet: 'net grid cost', balAuto: 'self-supplied', balNote: (a, b) => `Net cost = import × ${a} − export × ${b} per kWh (no fixed fees). Saved = what all the use would have cost without solar, minus the net cost.`, balNeed: 'For the balance pick the “Import today” and “Export today” sensors in Configure → Energy today.', balNoStats: 'No monthly statistics for the import/export sensors (they need state_class total_increasing).', balErr: (m) => `Could not load the balance: ${m}`, tBalSub: (x) => `net cost ${x}`, wxMissing: 'Clock Weather Card is not installed (HACS → search “Clock Weather Card”).', wxDetails: 'Weather details', noBillData: 'The Hidroelectrica integration has no data for this contract right now.',
+    weather: 'Weather', balance: 'Monthly balance', balSub: 'last 12 months', balMonth: 'Month', balProd: 'Produced', balCons: 'Used', balImp: 'Import', balExp: 'Export', balCost: 'Net cost', balSave: 'Saved', balTotal: 'Total', balManual: '* Month typed in by hand (Configure → Energy today).', balNow: 'saved this month', balNet: 'net grid cost', balAuto: 'self-supplied', balNote: (a, b) => `Net cost = import × ${a} − export × ${b} per kWh (no fixed fees). Saved = what all the use would have cost without solar, minus the net cost.`, balNeed: 'For the balance pick the “Import today” and “Export today” sensors in Configure → Energy today.', balNoStats: 'No monthly statistics for the import/export sensors (they need state_class total_increasing).', balErr: (m) => `Could not load the balance: ${m}`, tBalSub: (x) => `net cost ${x}`, wxMissing: 'Clock Weather Card is not installed (HACS → search “Clock Weather Card”).', wxDetails: 'Weather details', noBillData: 'The Hidroelectrica integration has no data for this contract right now.', credit: 'Prosumer credit', creditNote: (n, d) => `Estimated from ${n ?? '?'} carry-over ${n === 1 ? 'bill' : 'bills'}${d ? ` · settlement by ${d}` : ''}`,
     puffer: 'Buffer tank', puffer24: 'Buffer tank · last 24 h', acm: 'Hot water', acm24: 'Hot water · last 24 h', temps24: 'Temperatures · last 24 h', ago24: '24 h ago', ago12: '12 h ago', now: 'now',
     heatMode: 'Heating mode', heatDemand: 'Heat demand', modeError: (e) => `Could not change the mode: ${e}`,
     flow: 'Energy flow', fSolar: 'solar', fInverter: 'inverter', fHouseT: 'House', fNow: 'using now', fToday: (x) => `today ${x} kWh`, fHouse: 'house', fBattery: 'battery', fGrid: 'grid', import: 'import', export: 'export', idleBat: 'idle',
@@ -434,12 +513,15 @@ const T = {
     zonesHeating: (n) => (n === 0 ? 'no zone is heating' : n === 1 ? '1 zone heating' : `${n} zones heating`),
     hot: 'hot', warm: 'warm', cold: 'cold', unavail: 'unavailable', noHistory: 'no history', loading: 'loading…',
     ranToday: (d) => `ran ${d} today`, notToday: 'did not run today', running: (a, b) => `${a} of ${b} on`,
-    lastBill: 'Last bill', due: 'Due date', unpaid: 'Overdue',
+    rpTitle: 'Heating summary', rpAlert: (d) => `Heating summary · week to ${d}`, rpDev: 'Device', rpStarts: 'Starts', rpHours: 'Time on', rpAvg: 'Avg/start', rpNone: 'No device started this week.', rpOut: (t) => `outdoor ${t} °C at the end`, rpHint: 'For the full analysis: History → label "Analiză încălzire" → last 7 days → Download data.', bills: 'Bills', billSum: 'total of bills', billPaid: 'Paid in full', billAhead: 'Paid in advance – taken off the next bill', billDue: 'To pay', billIn: (n) => (n === 0 ? 'To pay – due today' : `To pay – due in ${n} day${n === 1 ? '' : 's'}`), billLate: (n) => `Overdue by ${n} day${n === 1 ? '' : 's'}`, billFrom: 'from', viewBill: 'View bill (PDF)', billTotal: (v) => `${v} to pay`, lastBill: 'Last bill', due: 'Due date', unpaid: 'Overdue',
     devOff: (n) => `${n} unavailable`, allOnline: (n) => `all ${n} online`,
     aDevOff: (x) => `${x} unavailable`, aDevsOff: (n, x) => `${n} devices unavailable: ${x}`,
     aOverdue: (w, s) => `${w} bill is overdue · ${s}`, aDue: (w, d, s) => `${w} bill due ${d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`} · ${s}`,
     aBattery: (x) => `Battery ${x} %`, aPuffer: (x) => `Buffer tank cold: ${x}°`, aRunning: (n, d) => `${n} · on for ${d}`,
     days: (n) => `${n} days`, notConfigured: 'Casa is not set up',
+    cnLitOn: 'On', rbTitle: 'Robot vacuum', rbSt: { cleaning: 'Cleaning', docked: 'Docked', returning: 'Returning', paused: 'Paused', idle: 'Idle', error: 'Error' },
+    rbVal: { installed: 'installed', not_installed: 'missing', no_warning: 'ok', no_water: 'no water' },
+    rbRoom: (r) => `in ${r}`, rbDone: 'done', rbCharging: 'charging', rbStart: 'Start', rbResume: 'Resume', rbPause: 'Pause', rbHome: 'Home', rbEmpty: 'Empty dust', rbRooms: 'Clean a room', rbSure: 'tap again', rbStation: 'Station', rbClean: 'Clean water', rbDirty: 'Dirty water', rbBag: 'Dust bag', rbBase: 'Wash base', rbLow: 'Water level', rbCons: 'Consumables', rbMain: 'Main brush', rbSide: 'Side brush', rbFilter: 'Filter', rbSensor: 'Sensors', rbWheel: 'Wheel', rbMop: 'Mop', rbMap: 'Map', rbSent: 'Command sent.', rbFail: (x) => `Could not: ${x}`,
     carDef: 'Car', atHome: 'home', away: 'away', offline: 'offline', lastSeen: (h) => `last update ${h}`,
     target: (x) => `target ${x} %`, ev: 'Electric', fuel: 'Fuel', locked: 'Locked', unlocked: 'Unlocked', doorsShut: 'Doors closed', doorOpen: 'Door open',
     chargingKw: (x) => `Charging · ${x}`, notCharging: 'Not charging', online: 'Connected', tyres: 'Tyres', fl: 'Front L', fr: 'Front R', rl: 'Rear L', rr: 'Rear R',
@@ -448,9 +530,9 @@ const T = {
     climate: 'Climate', climOn: 'On', climOff: 'Off', turnOn: 'Turn on', turnOff: 'Turn off', preheat: 'Pre-heat', preheatArm: 'Tap again to start',
     preheatHint: 'climate, driver seat and wheel', seats: 'Seats and wheel', drvHeat: 'Driver · heating', drvVent: 'Driver · ventilation', psgHeat: 'Passenger · heating', psgVent: 'Passenger · ventilation',
     inside: 'inside', wheel: 'Wheel · heating', lockTitle: 'Lock', tailTitle: 'Tailgate', tOpen: 'Open', tClosed: 'Closed', tOpening: 'Opening…', tClosing: 'Closing…', tDoOpen: 'Open', tArm: 'Tap again to open', tDoClose: 'Close', tStop: 'Stop', doLock: 'Lock', lkArm: 'Tap again', doUnlock: 'Unlock', sent: 'Sent, waiting for the car…', noConfirm: 'No confirmation within a minute. Check the BYD app; the car may have no signal.', cmdErr: (e) => `Command failed: ${e}`, lvOff: 'Off',
-    programs: 'Wilo programs', weekdays: 'Mon–Fri', daily: 'Daily', pRunning: 'Running', pEnabled: 'Enabled', pDisabled: 'Disabled',
+    programs: 'Wilo programs', weekdays: 'Mon–Fri', daily: 'Daily', thDiff: 'Difference from set', thAbove: (x) => `+${x} °C above`, thBelow: (x) => `${x} °C below`, thOk: 'at the set temperature', thHum: 'Humidity', thToday: 'Heat demand today', thStarts: (n) => (n === 1 ? '1 start' : `${n} starts`), th24: 'Last 24 hours', thTodayCh: 'Today, since 00:00', thRoom: 'room', thSetL: 'set', thHeatL: 'asks for heat', thMore: 'Details in Home Assistant', thSending: 'sending…', pRunning: 'Running', pSkipped: 'Skipped – not needed', pEarly: 'Stopped early', pEnabled: 'Enabled', pDisabled: 'Disabled',
     tapToEdit: 'Tap to change the programs', start: 'Start', end: 'End', done: 'Done',
-    runningNow: (n) => `running: ${n}`, nextAt: (n, d, h) => `next: ${n}, ${d} at ${h}`, noneEnabled: 'no program enabled',
+    runningNow: (n) => `running: ${n}`, skippedNow: (n) => `skipped now: ${n} (house is warm)`, nextAt: (n, d, h) => `next: ${n}, ${d} at ${h}`, noneEnabled: 'no program enabled',
     todayW: 'today', tomorrowW: 'tomorrow', badTime: 'Write the time as 05:45 (00:00 to 23:59).', sameTime: 'Start and end cannot be the same time.', saveErr: (e) => `Could not save: ${e}`,
     wx: { 'clear-night': 'Clear', cloudy: 'Cloudy', fog: 'Fog', hail: 'Hail', lightning: 'Thunderstorm', 'lightning-rainy': 'Thunderstorm', partlycloudy: 'Partly cloudy',
       pouring: 'Heavy rain', rainy: 'Rain', snowy: 'Snow', 'snowy-rainy': 'Sleet', sunny: 'Sunny', windy: 'Windy', 'windy-variant': 'Windy', exceptional: 'Extreme weather' },
@@ -460,13 +542,14 @@ const T = {
 };
 // phone menu: one button per card, in this order; the card opens right under its button
 const MNAV = [['flow', 'bolt', 'energyNow'], ['bill', 'bill', 'bill'], ['heat', 'thermo', 'thermostats'], ['room', 'flame', 'boilerRoom'],
-  ['prog', 'clock', 'programs'], ['lit', 'bulb', 'lights'], ['acs', 'ac', 'acTitle'], ['car', 'car', 'carDef'], ['dev', 'dev', 'devices'], ['gr', 'chart', 'charts'], ['bal', 'bill', 'balance']];
+  ['prog', 'clock', 'programs'], ['lit', 'bulb', 'lights'], ['acs', 'ac', 'acTitle'], ['dhm', 'drop', 'dhTitle'], ['cns', 'dryer', 'cnsTitle'], ['car', 'car', 'carDef'], ['rob', 'robot', 'rbTitle'], ['dev', 'dev', 'devices'], ['gr', 'chart', 'charts'], ['bal', 'bill', 'balance']];
 const tr = (k, ...a) => { const v = T[L][k] ?? T.ro[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
 
 const P = {
   sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
   home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.8 9.5V20h12.4V9.5"/><path d="M10 20v-5.5h4V20"/>',
   bat: '<rect x="6.5" y="4.5" width="11" height="16" rx="2.2"/><path d="M10 2.8h4"/><path d="M9.2 14.5h5.6M9.2 11h5.6" />',
+  inv: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 11.5h7"/><path d="m11 14.5-1.5 2.5h3l-1.5 2.5"/>',
   grid: '<path d="M12 2.5 7 21.5M12 2.5l5 19M5 8h14M6 13h12M8.5 21.5h7"/>',
   flame: '<path d="M12 21c-3.6 0-6-2.5-6-5.8 0-3.4 2.6-5 3.4-8.2.9 1.6 1.9 2.4 2.9 2.7-.2-2.4.6-5 2.6-6.7.2 3.3 3.1 5.4 3.1 9.9C18 18.4 15.6 21 12 21Z"/>',
   pump: '<circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v7.5l5.3 5.3M12 12l-5.3 5.3"/>',
@@ -478,7 +561,10 @@ const P = {
   bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/>',
   dev: '<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
   bill: '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2v-19Z"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/>',
+  dryer: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6h.01M11 6h.01"/>',
+  drop: '<path d="M12 3.5c3.2 4 6 7.4 6 10.6a6 6 0 0 1-12 0c0-3.2 2.8-6.6 6-10.6z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  robot: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M6 8.5h12"/>',
   car: '<path d="M4 16.5v-4l2-5h12l2 5v4"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/>',
   menu: '<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
   thermo: '<path d="M10 14.2V5a2 2 0 1 1 4 0v9.2a4 4 0 1 1-4 0Z"/><path d="M12 9v7"/>',
@@ -494,6 +580,14 @@ const fmt = (v, d = 0) => (isNum(v) ? v.toLocaleString(LOC(), { minimumFractionD
 const fmtW = (w) => (!isNum(w) ? '–' : Math.abs(w) >= 1000 ? `${fmt(w / 1000, Math.abs(w) >= 10000 ? 1 : 2)} kW` : `${fmt(w)} W`);
 const dur = (ms) => { if (!isNum(ms)) return ''; const m = Math.round(ms / 60000); if (m < 60) return `${m} min`; const h = Math.floor(m / 60), r = m % 60; return h >= 48 ? tr('days', Math.round(h / 24)) : r ? `${h} h ${r} min` : `${h} h`; };
 const money = (t) => { let c = String(t ?? '').replace(/[^\d,.-]/g, ''); if (c.includes(',')) c = c.replace(/\./g, '').replace(',', '.'); const v = parseFloat(c); return isNum(v) ? v : NaN; };
+const pdate = (v) => {                                                // "2026-12-17", "30-11-2026", "30.11.2026", "30/11/2026" -> local midnight
+  const t = String(v ?? '').trim(); let m;
+  if ((m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t))) return new Date(+m[1], m[2] - 1, +m[3]);
+  if ((m = /^(\d{1,2})[-./](\d{1,2})[-./](\d{4})/.exec(t))) return new Date(+m[3], m[2] - 1, +m[1]);
+  return null;
+};
+const dfmt = (d) => (d ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}` : '–');
+const lei = (v) => (isNum(v) ? `${fmt(v, 2)} lei` : '–');
 const WX = { 'clear-night': 'moon', cloudy: 'cloud', fog: 'cloud', hail: 'rain', lightning: 'rain', 'lightning-rainy': 'rain', partlycloudy: 'cloud',
   pouring: 'rain', rainy: 'rain', snowy: 'snow', 'snowy-rainy': 'snow', sunny: 'sun', windy: 'cloud', 'windy-variant': 'cloud', exceptional: 'cloud' };
 
@@ -514,11 +608,13 @@ class CasaPanel extends HTMLElement {
     this._subFc();
   }
   connectedCallback() {
+    this._onRs = () => { clearTimeout(this._rsT); this._rsT = setTimeout(() => this._layout(), 300); };
+    window.addEventListener('resize', this._onRs);
     this._clock = setInterval(() => this._time(), 15000);
     this._histT = setInterval(() => this._loadHist(), 300000);     // history: every 5 minutes
   }
   disconnectedCallback() {
-    clearInterval(this._clock); clearInterval(this._histT);
+    clearInterval(this._clock); clearInterval(this._histT); window.removeEventListener('resize', this._onRs);
     if (this._fcUnsub) { this._fcUnsub.then((u) => u && u()).catch(() => {}); this._fcUnsub = null; }
   }
 
@@ -542,7 +638,7 @@ class CasaPanel extends HTMLElement {
     const base = { type: 'history/history_during_period', start_time: start.toISOString(), end_time: end.toISOString(), significant_changes_only: false };
     const e = c.energy || {};
     const simple = [...new Set([h.puffer, h.acm, ...(h.equipment || []).map((x) => x.entity), e.pv, e.pv1, e.pv2, e.load, e.grid, e.battery, e.soc, e.grid_v,
-      ...(c.thermostats || []).map((t) => t.heat)].filter(Boolean))];
+      ...(c.thermostats || []).map((t) => t.heat), ...(h.equipment || []).map((x) => x.power), ...(h.equipment || []).map((x) => x.reason), ...(c.ac || []).map((x) => x.power), ...(c.loads || []).map((x) => x.power)].filter(Boolean))];
     const clim = (c.thermostats || []).map((t) => t.entity).filter(Boolean);
     const out = {};
     try {
@@ -617,6 +713,39 @@ class CasaPanel extends HTMLElement {
     });
     return out;
   }
+  /* the fixed (clock) programs as bands over the chart window, from their current hours (weekday rule included) */
+  progBands() {
+    const list = ((this._cfg.heating || {}).programs) || [], [t0, t1] = this.gRange(), raw = [];
+    const d0 = new Date(t0); d0.setHours(0, 0, 0, 0);
+    list.forEach((p) => {
+      const x = this.progState(p); if (!x.on || x.s === null || x.e === null || x.s === x.e) return;
+      for (let dd = -1; dd <= 1; dd++) {                       // the day before covers programs that run past midnight
+        const d = new Date(d0); d.setDate(d.getDate() + dd);
+        if (p.weekdays && (d.getDay() === 0 || d.getDay() === 6)) continue;
+        let a = d.getTime() + x.s * 6e4, b = d.getTime() + x.e * 6e4; if (b <= a) b += 864e5;
+        a = Math.max(a, t0); b = Math.min(b, t1); if (b > a) raw.push([a, b]);
+      }
+    });
+    raw.sort((x, y) => x[0] - y[0]);
+    return raw.reduce((o, r) => { const l = o[o.length - 1]; if (l && r[0] <= l[1]) l[1] = Math.max(l[1], r[1]); else o.push(r); return o; }, []);
+  }
+  /* program windows split into the time the program really ran and the time it was skipped or stopped early.
+     "Ran" = the Wilo pump was on inside the window and its reason did not say it ran for a thermostat's demand.
+     Without the pump's history the whole window counts as ran. */
+  progSplit() {
+    const win = this.progBands(), c = this._cfg, eqs = ((c.heating || {}).equipment || []);
+    const eq = eqs.find((x) => /wilo/i.test(`${x.entity} ${x.name || ''}`)) || eqs.find((x) => x.reason && this.grows(x.reason).some((q) => /program/i.test(String(q[1]))));
+    if (!eq || this.grows(eq.entity).length < 1) return { ran: win, skip: [] };
+    const pump = this.bands(eq.entity, (st) => st === 'on');
+    // while the pump's reason says "Cerere încălzire…" it runs for a thermostat, not for the program
+    const dem = eq.reason ? this.bands(eq.reason, (st) => /^(pornit:\s*)?cerere/i.test(String(st))) : [];
+    const minus = (list, cut) => list.reduce((o, [x, y]) => { let parts = [[x, y]];
+      cut.forEach(([p, q]) => { parts = parts.reduce((n, [u, v]) => { if (q <= u || p >= v) n.push([u, v]); else { if (p > u) n.push([u, p]); if (q < v) n.push([q, v]); } return n; }, []); });
+      return o.concat(parts); }, []);
+    const inter = (A, B) => { const o = []; A.forEach(([x, y]) => B.forEach(([p, q]) => { const u = Math.max(x, p), v = Math.min(y, q); if (v > u) o.push([u, v]); })); return o; };
+    const ran = minus(inter(win, pump), dem).filter(([x, y]) => y - x >= 6e4).sort((p, q) => p[0] - q[0]);
+    return { ran, skip: minus(win, ran).filter(([x, y]) => y - x >= 6e4) };
+  }
   _charts() {
     const box = this.$('#gcs'); if (!box || !this._hist) return;
     this.$$('[data-gday]').forEach((b) => b.classList.toggle('on', (b.dataset.gday === 'y') === (this._gDay === 'y')));
@@ -640,10 +769,17 @@ class CasaPanel extends HTMLElement {
     if (en.length) charts.push({ k: 'en', title: tr('gEnergy'), wide: true, H: 200, unit: 'W', zero: true, ser: en });
     if (e.soc) charts.push({ k: 'soc', title: tr('gSoc'), H: 120, unit: '%', lo: 0, hi: 100, ser: [{ n: tr('gBat'), c: C.bat, pts: this.grid24(e.soc, N), area: true }] });
     if (e.grid_v) charts.push({ k: 'v', title: tr('gVolt'), H: 120, unit: 'V', lines: [[253, C.bad, tr('gLimit')]], ser: [{ n: tr('gVolt'), c: C.grid, pts: this.grid24(e.grid_v, N, true) }] });
+    // power of the metered equipment (heat pump, resistor, AC plugs …)
+    const pcol = ['var(--heat)', 'var(--sun)', 'var(--grid)', 'var(--bat)', 'var(--home)', 'var(--prg)'];
+    const dv = [...(h.equipment || []), ...(c.ac || []), ...(c.loads || [])].filter((x) => x.power)
+      .map((x, i) => ({ n: x.name || this.st(x.power)?.attributes?.friendly_name || x.power, c: pcol[i % pcol.length], pts: this.grid24(x.power, W(x.power), true) }))
+      .filter((x) => x.pts.length);
+    if (dv.length) charts.push({ k: 'dv', title: tr('gDevs'), wide: true, H: 160, unit: 'W', lo: 0, ser: dv });
     // tanks + when the equipment ran
     const tk = [h.puffer && { n: tr('puffer'), c: C.heat, pts: this.grid24(h.puffer, N) }, h.acm && { n: tr('acm'), c: C.acm, pts: this.grid24(h.acm, N) }].filter((x) => x && x.pts.length);
     if (tk.length) charts.push({ k: 'tk', title: tr('gTanks'), wide: true, H: 150, unit: '°', ser: tk,
       tl: [...(h.equipment || []).map((x, i) => ({ n: x.name, c: ['var(--grid)', 'var(--heat)', 'var(--bat)', 'var(--sun)'][i % 4], b: this.bands(x.entity, (st) => st === 'on') })),
+        ...((h.programs || []).length ? [(() => { const ps = this.progSplit(); return { n: tr('gProg'), c: 'var(--prg)', b: ps.ran, h: ps.skip }; })()] : []),
         // thermostats: when each zone asked for heat (its relay entity, or the climate's hvac_action)
         ...(c.thermostats || []).map((t) => ({ n: t.name || this.st(t.entity)?.attributes?.friendly_name || t.entity, c: 'var(--th)', th: true,
           b: t.heat ? this.bands(t.heat, (st) => /^(on|true|1|pornit|heating|da|yes)$/i.test(st)) : this.bands(t.entity, (st, a) => a && a.hvac_action === 'heating') }))] });
@@ -692,7 +828,7 @@ class CasaPanel extends HTMLElement {
     xl += `<span class="gx e" style="left:100%">${this._gDay === 'y' ? '24:00' : tr('now')}</span>`;
     const leg = g.ser.map((x, i) => `<button class="${this._gOff[g.k + i] ? 'off' : ''}" style="--c:${x.c}" data-gs="${g.k}|${i}"><i></i>${esc(x.n)}</button>`).join('')
       + (g.band && g.band.length ? `<button style="--c:color-mix(in srgb,var(--heat) 35%,transparent)" disabled><i></i>${tr('gHeatOn')}</button>` : '');
-    const tl = g.tl && g.tl.length ? `<div class="gtl">${g.tl.map((r) => `<div class="${r.th ? 'tz' : ''}"><em>${esc(r.n)}</em>${r.b.map(([a, b]) => `<span style="--c:${r.c};left:${(X(a) / W * 100).toFixed(2)}%;width:${Math.max(0.3, (X(b) - X(a)) / W * 100).toFixed(2)}%"></span>`).join('')}</div>`).join('')}</div>` : '';
+    const tl = g.tl && g.tl.length ? `<div class="gtl" data-tl="${g.k}"><p class="tlc" hidden></p><p class="tlt" hidden></p>${g.tl.map((r) => `<div class="${r.th ? 'tz' : ''}"><em>${esc(r.n)}</em>${r.b.map(([a, b]) => `<span style="--c:${r.c};left:${(X(a) / W * 100).toFixed(2)}%;width:${Math.max(0.3, (X(b) - X(a)) / W * 100).toFixed(2)}%"></span>`).join('')}${(r.h || []).map(([a, b]) => `<span class="hz" style="--c:${r.c};left:${(X(a) / W * 100).toFixed(2)}%;width:${Math.max(0.3, (X(b) - X(a)) / W * 100).toFixed(2)}%"></span>`).join('')}</div>`).join('')}</div>` : '';
     return `<div class="gc ${g.wide ? 'wide' : ''}" data-gc="${g.k}"><div class="gh"><b>${esc(g.title)}</b><span class="gl">${leg}</span></div>
       <div class="gb" style="height:${H}px"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${bands}${grid}${lines}</svg>${ylab}${xl}
       <div class="cur" hidden></div><div class="tip" hidden></div><div class="hit" data-hit="${g.k}"></div></div>${tl}</div>`;
@@ -707,6 +843,18 @@ class CasaPanel extends HTMLElement {
     const rows = g.ser.map((x, i) => this._gOff[g.k + i] ? '' : `<div style="--c:${x.c}"><i></i>${esc(x.n)}<b class="num">${fv(at(x.pts))}</b></div>`).join('');
     const tm = new Date(t);
     tip.innerHTML = `<div class="tt">${String(tm.getHours()).padStart(2, '0')}:${String(tm.getMinutes()).padStart(2, '0')}</div>${rows}`;
+    cur.hidden = false; tip.hidden = false; cur.style.left = `${f * 100}%`;
+    const w = tip.offsetWidth; tip.style.left = `${Math.min(r.width - w, Math.max(0, f * r.width + (f > 0.5 ? -w - 10 : 10)))}px`;
+  }
+  /* hover on the timeline rows: a cursor line, the time and which rows were on at that moment */
+  _tlTip(ev, box, leave) {
+    const g = this._gd && this._gd[box.dataset.tl]; if (!g) return;
+    const cur = box.querySelector('.tlc'), tip = box.querySelector('.tlt');
+    if (leave) { if (!(ev.relatedTarget && box.contains(ev.relatedTarget))) { cur.hidden = true; tip.hidden = true; } return; }
+    const r = box.getBoundingClientRect(), f = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)), t = g.geo.t0 + f * (g.geo.t1 - g.geo.t0);
+    const tm = new Date(t), on = g.tl.filter((x) => x.b.some(([a, b]) => t >= a && t < b));
+    tip.innerHTML = `<b class="num">${String(tm.getHours()).padStart(2, '0')}:${String(tm.getMinutes()).padStart(2, '0')}</b>`
+      + (on.length ? on.map((x) => `<i style="--c:${x.c}">${esc(x.n)}</i>`).join('') : `<i class="no">${tr('tlNone')}</i>`);
     cur.hidden = false; tip.hidden = false; cur.style.left = `${f * 100}%`;
     const w = tip.offsetWidth; tip.style.left = `${Math.min(r.width - w, Math.max(0, f * r.width + (f > 0.5 ? -w - 10 : 10)))}px`;
   }
@@ -753,26 +901,25 @@ class CasaPanel extends HTMLElement {
             ${this._langHtml()}
             ${c.weather ? `<button class="wx" id="wx" aria-haspopup="dialog"></button>` : ''}</div>
         </header>
-          <div class="chips">
+          <div class="chips ${this._inv() ? 'c5' : ''}">
             ${this._chip('sun', tr('solar'), 'c_pv', '--c:var(--sun)', this.e.pv || this.e.pv1)}
             ${this._chip('home', tr('load'), 'c_load', '--c:var(--home)', this.e.load)}
             ${this._chip('bat', tr('battery'), 'c_bat', '--c:var(--bat)', this.e.soc)}
             ${this._chip('grid', tr('grid'), 'c_grid', '--c:var(--grid)', this.e.grid)}
+            ${this._inv() ? `<button class="chip" style="--c:#9fb4c8" data-inv aria-haspopup="dialog"><i>${ic('inv')}</i><div><span id="c_inv_l">${tr('ivTitle')}</span><b class="num" id="c_inv">–</b></div></button>` : ''}
           </div>
         </div>
         <div class="alerts" id="alerts"></div>
         <div class="grid">
-          <div class="mts">${MNAV.map(([k, i, t]) => `<button class="mb" data-mb="${k}" aria-haspopup="dialog"><span class="mh">${k === 'car' ? esc((c.car && c.car.name) || tr(t)) : tr(t)}<i>${ic(i)}</i></span><b id="mv_${k}">–</b><small id="mb_${k}"></small></button>`).join('')}</div>
+          <div class="mts">${MNAV.map(([k, i, t]) => `<button class="mb" data-mb="${k}" aria-haspopup="dialog"><span class="mh">${k === 'car' ? esc((c.car && c.car.name) || tr(t)) : k === 'rob' ? esc((c.robot && c.robot.name) || tr(t)) : k === 'acs' && (c.ac || []).length === 1 && c.ac[0].name ? esc(c.ac[0].name) : k === 'dhm' && (c.dehum || []).length === 1 && c.dehum[0].name ? esc(c.dehum[0].name) : k === 'cns' && (c.loads || []).length === 1 && c.loads[0].name && this._cnMeasured().length < 2 ? esc(c.loads[0].name) : k === 'bill' && (c.bills || []).length ? tr('bills') : tr(t)}<i>${ic(i)}</i></span><b id="mv_${k}">–</b><small id="mb_${k}"></small></button>`).join('')}</div>
           <div class="scrim" data-mclose hidden></div>
-          <section class="card flow"><h2>${ic('bolt')} ${tr('energyNow')} <small id="f_state"></small></h2>${this._flowSvg()}
-            <div class="legend" id="f_leg"></div><div id="f_today"></div></section>
           <section class="card gr" id="gr"><h2>${ic('chart')} ${tr('charts')} <span class="gday"><button data-gday="t" class="on">${tr('gToday')}</button><button data-gday="y">${tr('gYest')}</button></span></h2><div class="gcs" id="gcs"><p class="empty">${tr('loading')}</p></div></section>
           <section class="card bal" ${(c.prices || {}).imp > 0 ? '' : 'hidden'}><h2>${ic('bill')} ${tr('balance')} <small>${tr('balSub')}</small></h2><div id="balc"><p class="empty">${tr('loading')}</p></div></section>
-          <section class="card bill"><h2>${ic('bill')} ${tr('bill')} <small>Hidroelectrica</small></h2><div id="bill"></div></section>
-          <section class="card dev"><h2>${ic('dev')} ${tr('devices')} <small id="d_sum"></small></h2><div id="devs"></div></section>
           <div class="col cl">
+          <section class="card flow"><h2>${ic('bolt')} ${tr('energyNow')} <small id="f_state"></small></h2>${this._flowSvg()}
+            <div class="legend" id="f_leg"></div><div id="f_today"></div></section>
           <section class="card heat"><h2>${ic('thermo')} ${tr('thermostats')} <small id="h_sum"></small></h2>
-            ${ths.length ? `<div class="ths">${ths.map((t, k) => `<button class="th" id="th${k}" data-id="${esc(t.entity)}"></button>`).join('')}</div>`
+            ${ths.length ? `<div class="ths">${ths.map((t, k) => `<button class="th" id="th${k}" data-thm="${k}"></button>`).join('')}</div>`
               : `<p class="empty">${tr('pickThermostats')}</p>`}</section>
           <section class="card prog" id="prog" ${(c.heating || {}).programs && c.heating.programs.length ? '' : 'hidden'}>
             <h2>${ic('clock')} ${tr('programs')} <small id="pg_sum"></small></h2>
@@ -781,9 +928,10 @@ class CasaPanel extends HTMLElement {
             <div class="pe" id="pg_edit" hidden></div>
           </section>
           <section class="card lit" id="lit" ${(c.lights || []).length ? '' : 'hidden'}><h2>${ic('bulb')} ${tr('lights')} <small id="l_sum"></small></h2><div id="lits"></div></section>
-          <section class="card acs" id="acs" ${(c.ac || []).length ? '' : 'hidden'}><h2>${ic('ac')} ${tr('acTitle')} <small id="ac_sum"></small></h2><div id="ac_list"></div><p class="cmsg" id="ac_msg"></p></section>
+          <section class="card acs" id="acs" ${(c.ac || []).length ? '' : 'hidden'}><h2>${ic('ac')} ${(c.ac || []).length === 1 && c.ac[0].name ? esc(c.ac[0].name) : tr('acTitle')} <small id="ac_sum"></small></h2><div id="ac_list"></div><p class="cmsg" id="ac_msg"></p></section>
           </div>
           <div class="col cr">
+          <section class="card bill"><h2>${ic('bill')} ${(c.bills || []).length ? tr('bills') : tr('bill')} <small id="bill_sum">${(c.bills || []).length ? '' : 'Hidroelectrica'}</small></h2><div id="bill"></div></section>
           <section class="card room"><h2>${ic('flame')} ${tr('boilerRoom')} <small id="r_sum"></small></h2>
             <div class="rm">
               ${h.puffer || h.acm ? `<div class="tanks">${[['t', h.puffer, tr('puffer')], ['a', h.acm, tr('acm')]].filter((x) => x[1]).map(([k, , n]) => `<div class="tank"><span>${n}</span><div class="vs"><div class="lv" id="${k}_lv"></div></div><div><b class="num" id="${k}_v">–</b><br><span id="${k}_s"></span></div></div>`).join('')}</div>` : '<div></div>'}
@@ -808,12 +956,20 @@ class CasaPanel extends HTMLElement {
             <div class="cc" id="car_cc" hidden></div>
             <p class="cmsg" id="car_msg"></p>
           </section>
+          <section class="card rob" id="rob" ${c.robot && c.robot.prefix ? '' : 'hidden'}><h2>${ic('robot')} ${esc((c.robot && c.robot.name) || tr('rbTitle'))} <small id="rb_sum"></small></h2><div id="rb_body"></div><p class="cmsg" id="rb_msg"></p></section>
+          <section class="card dhm" id="dhm" ${(c.dehum || []).length ? '' : 'hidden'}><h2>${ic('drop')} ${(c.dehum || []).length === 1 && c.dehum[0].name ? esc(c.dehum[0].name) : tr('dhTitle')} <small id="dh_sum"></small></h2><div id="dh_list"></div><p class="cmsg" id="dh_msg"></p></section>
+          <section class="card cns" id="cns" ${(c.loads || []).length || this._cnMeasured().length > 1 ? '' : 'hidden'}><h2>${ic('dryer')} ${(c.loads || []).length === 1 && c.loads[0].name && this._cnMeasured().length < 2 ? esc(c.loads[0].name) : tr('cnsTitle')} <small id="cn_sum"></small></h2><div id="cn_list"></div></section>
+          <section class="card dev"><h2>${ic('dev')} ${tr('devices')} <small id="d_sum"></small></h2><div id="devs"></div></section>
           </div>
         </div>
         <footer>Casa ${VERSION}</footer>
+        <div class="wxm" id="rpm" hidden><div class="wxp ivp" role="dialog" aria-modal="true" aria-label="${tr('rpTitle')}"><button class="wxx" id="rpx" aria-label="${tr('close')}">✕</button><div id="rpc"></div></div></div>
+        ${ths.length ? `<div class="wxm" id="thm" hidden><div class="wxp ivp thp" role="dialog" aria-modal="true"><button class="wxx" id="thx" aria-label="${tr('close')}">✕</button><div id="thcn"></div></div></div>` : ''}
+        ${this._inv() ? `<div class="wxm" id="ivm" hidden><div class="wxp ivp" role="dialog" aria-modal="true" aria-label="${tr('ivTitle')}"><button class="wxx" id="ivx" aria-label="${tr('close')}">✕</button><div id="ivc"></div></div></div>` : ''}
         ${c.weather ? `<div class="wxm" id="wxm" hidden><div class="wxp" role="dialog" aria-modal="true" aria-label="${tr('weather')}"><button class="wxx" id="wxx" aria-label="${tr('close')}">✕</button><div id="wxc"></div></div></div>` : ''}
       </div>`;
-    const hit = (ev, leave) => { const h = ev.target.closest && ev.target.closest('[data-hit]'); if (h) this._tip(ev, h.dataset.hit, leave); };
+    const hit = (ev, leave) => { const h = ev.target.closest && ev.target.closest('[data-hit]'); if (h) this._tip(ev, h.dataset.hit, leave);
+      const tb = ev.target.closest && ev.target.closest('[data-tl]'); if (tb) this._tlTip(ev, tb, leave); };
     this.shadowRoot.addEventListener('pointermove', (ev) => hit(ev));
     this.shadowRoot.addEventListener('pointerdown', (ev) => hit(ev));
     this.shadowRoot.addEventListener('pointerout', (ev) => hit(ev, true));
@@ -824,6 +980,9 @@ class CasaPanel extends HTMLElement {
       if (dy > 90 && sc.scrollTop <= 0) { this._mo = ''; this._mnav(); } else sc.style.transform = ''; sy = null; sc = null; }, { passive: true });
     this.shadowRoot.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && this._mo) { this._mo = ''; this._mnav(); } });
     this.shadowRoot.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#wxm') && !this.$('#wxm').hidden) this._wxClose(); });
+    this.shadowRoot.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#ivm') && !this.$('#ivm').hidden) this._ivClose(); });
+    this.shadowRoot.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#thm') && !this.$('#thm').hidden) this._thClose(); });
+    this.shadowRoot.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#rpm') && !this.$('#rpm').hidden) this.$('#rpm').hidden = true; });
     this.shadowRoot.addEventListener('click', (ev) => {
       const cb = ev.target.closest('[data-car]'); if (cb) { this._carCmd(cb.dataset.car, cb.dataset.v); return; }
       if (ev.target.closest('#pg_list')) { this._progOpen = true; this._progBuilt = false; this._programs(); return; }
@@ -840,6 +999,10 @@ class CasaPanel extends HTMLElement {
       const mb = ev.target.closest('[data-mb]');
       if (mb) { this._mo = mb.dataset.mb; this._mnav(); return; }
       if (ev.target.closest('[data-mclose]')) { this._mo = ''; this._mnav(); return; }
+      const rb = ev.target.closest('[data-rb]'); if (rb) { this._robAct(rb.dataset.rb, rb.dataset.v); return; }
+      const dh = ev.target.closest('[data-dh]');
+      if (dh) { this._dhAct(+dh.dataset.dh, dh.dataset.act, dh.dataset.v); return; }
+      if (ev.target.closest('.dhw')) return;                             // the time fields
       const ab = ev.target.closest('[data-ac]');
       if (ab) { this._acAct(+ab.dataset.ac, ab.dataset.act, ab.dataset.v); return; }
       const lt = ev.target.closest('[data-lt]');
@@ -848,6 +1011,26 @@ class CasaPanel extends HTMLElement {
       if (em) { const k = +em.dataset.eqmode; this._eqOpen = this._eqOpen === k ? null : k; this._eqErr = ''; this._eqOpts(); return; }
       const eo = ev.target.closest('[data-eqopt]'); if (eo) { this._eqChoose(+eo.dataset.k, eo.dataset.eqopt); return; }
       const o = ev.target.closest('[data-opt]'); if (o) { this._choose(o.dataset.opt); return; }
+      if (ev.target.closest('[data-rap]')) { this._rpOpen(); return; }
+      if (ev.target.closest('#rpx') || ev.target.id === 'rpm') { this.$('#rpm').hidden = true; return; }
+      if (ev.target.closest('#rpm')) return;
+      const tho = ev.target.closest('[data-thm]'); if (tho) { this._thOpen(+tho.dataset.thm); return; }
+      if (ev.target.closest('#thx') || ev.target.id === 'thm') { this._thClose(); return; }
+      const thd = ev.target.closest('[data-thd]'); if (thd) { this._thStep(parseFloat(thd.dataset.thd)); return; }
+      const thmd = ev.target.closest('[data-thmode]'); if (thmd) { this._thMode(thmd.dataset.thmode); return; }
+      const thmo = ev.target.closest('[data-thmore]'); if (thmo) { const id = thmo.dataset.thmore; this._thClose(); this.more(id); return; }
+      if (ev.target.closest('#thm')) return;
+      if (ev.target.closest('[data-inv]')) { this._ivOpen(); return; }
+      if (ev.target.closest('#ivx') || ev.target.id === 'ivm') { this._ivClose(); return; }
+      const ivb = ev.target.closest('[data-ivset]'); if (ivb) { this._ivStage(ivb.dataset.ivset, ivb.dataset.v); this._ivDraw(); return; }
+      if (ev.target.closest('#iv_save')) { this._ivSave(); return; }
+      const ivt = ev.target.closest('[data-ivtg]'); if (ivt) { this._ivToggle(ivt.dataset.ivtg, ivt.dataset.f); return; }
+      if (ev.target.closest('[data-ivtou]')) { const id = this._ivId('select', 'time_of_use'), s = this.ok(id); if (s) {
+        const o = s.attributes.options || [], on = !/^disabled?$/i.test(String(this._ivVal(id)));
+        const v = on ? (o.find((x) => /^disabled?$/i.test(x)) || 'Disabled') : (/^disabled?$/i.test(s.state) ? (o.find((x) => /^week$/i.test(x)) || o.find((x) => !/^disabled?$/i.test(x))) : s.state);
+        this._ivStage(id, v); this._ivDraw(true); } return; }
+      if (ev.target.closest('#iv_undo')) { this._ivS = {}; this._ivCf = false; this._ivMsg = ''; this._ivDraw(true); return; }
+      if (ev.target.closest('#ivm')) return;
       if (ev.target.closest('#wxx') || ev.target.id === 'wxm') { this._wxClose(); return; }
       if (ev.target.closest('#wx')) { this._wxOpen(); return; }
       const wd = ev.target.closest('.wxd'); if (wd) { this._wxClose(); this.more(wd.dataset.id); return; }
@@ -855,11 +1038,26 @@ class CasaPanel extends HTMLElement {
       const b = ev.target.closest('[data-id]'); if (b) this.more(b.dataset.id);
       if (ev.target.closest('#menu')) this.dispatchEvent(new Event('hass-toggle-menu', { bubbles: true, composed: true }));
     });
-    this.shadowRoot.addEventListener('change', (ev) => this._progChange(ev.target));
+    this.shadowRoot.addEventListener('change', (ev) => { this._progChange(ev.target); this._dhTime(ev.target); this._ivInput(ev.target); });
     this.shadowRoot.addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.id === 'pg_list') { ev.preventDefault(); this._progOpen = true; this._progBuilt = false; this._programs(); } });
-    this._progBuilt = false;
+    this._progBuilt = false; this._dhBuilt = false;
     this._built = true; this._grDrawn = false; this._time(); this._update();
+    // opened from the weekly phone notification (/casa?raport=incalzire): show the summary once, then drop the parameter
+    try { const u = new URL(window.location.href); if (u.searchParams.get('raport') === 'incalzire' && !this._rpShown) { this._rpShown = true;
+      setTimeout(() => this._rpOpen(), 600); u.searchParams.delete('raport'); window.history.replaceState(window.history.state, '', u.pathname + u.search + u.hash); } } catch (e) { /* ignore */ }
     this._charts();                                                    // after a language switch the charts are drawn again from the loaded history
+    this._layout(); clearTimeout(this._layT); this._layT = setTimeout(() => this._layout(), 2500);   // again once the data has filled the cards
+  }
+  /* two columns without empty space: the cards go, in this order, to whichever column is shorter so far.
+     Only on desktop (on the phone the cards are stacked by the grid) and only on build/resize, so nothing
+     jumps while you use it. */
+  _layout() {
+    const cl = this.$('.grid .cl'), cr = this.$('.grid .cr');
+    if (!cl || !cr || window.innerWidth <= 760) return;
+    const cards = ['flow', 'bill', 'heat', 'room', 'prog', 'car', 'rob', 'lit', 'dhm', 'acs', 'cns', 'dev'].map((k) => this.$(`.grid .card.${k}`)).filter(Boolean);
+    let a = 0, b = 0;
+    const put = cards.map((c) => { const h = c.offsetHeight; if (a <= b) { a += h ? h + 16 : 0; return [c, cl]; } b += h ? h + 16 : 0; return [c, cr]; });
+    put.forEach(([c, col]) => col.appendChild(c));
   }
   _chip(icon, label, id, style, ent) {
     return `<button class="chip" style="${style}" ${ent ? `data-id="${esc(ent)}"` : ''}><i>${ic(icon)}</i><div><span id="${id}_l">${label}</span><b class="num" id="${id}">–</b></div></button>`;
@@ -1041,6 +1239,78 @@ class CasaPanel extends HTMLElement {
       home: loc ? loc.state === 'home' : null, zone: loc ? loc.state : '', odo: n('odometer'), cons: n('consumption_50km'), out: n('outside_temperature'), tyres,
       seen: this.st(this.carE('sensor', 'state_of_charge'))?.last_updated };
   }
+  /* robot vacuum (Dreame Vacuum integration, entities <kind>.<prefix>_<key>): state, battery, station, consumables,
+     rooms to clean (select.<prefix>_room_N_name holds the room name, N is the segment) and the map picture */
+  _robInfo() {
+    const r = this._cfg.robot || {}, p = r.prefix; if (!p) return null;
+    const e = (k, key) => `${k}.${p}_${key}`, v = this.ok(`vacuum.${p}`); if (!v) return null;
+    const vs = v.state, bat = this.num(e('sensor', 'battery_level')) ?? NaN;
+    const er = this.ok(e('sensor', 'error')), errRaw = er ? String(er.state) : '';
+    const err = errRaw && !/^(no[ _-]?error|none|ok|0|idle)$/i.test(errRaw) ? this._robTxt(errRaw) : '';
+    const room = this.ok(e('sensor', 'current_room')), stS = this.ok(e('sensor', 'status'));
+    const sub = vs === 'cleaning' && room ? tr('rbRoom', room.state) : stS ? this._robTxt(stS.state) : '';
+    return { name: r.name || tr('rbTitle'), p, e, vs, bat, err, sub, stTxt: (T[L].rbSt || {})[vs] || this._robTxt(vs) };
+  }
+  _robTxt(x) { const s = String(x || ''); const m = (T[L].rbVal || {})[s.toLowerCase()]; if (m) return m; const t = s.replace(/_/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); }
+  _rob() {
+    const x = this._robInfo(), box = this.$('#rb_body'); if (!box) return;
+    if (!x) { this.set('rb_body', `<p class="empty">${tr('unavailable')}</p>`); this.set('rb_sum', ''); return; }
+    const { e } = x, val = (k) => { const s = this.ok(e('sensor', k)); return s ? s.state : null; };
+    const n = (k) => this.num(e('sensor', k));
+    const busy = x.vs === 'cleaning' || x.vs === 'returning';
+    const info = [];
+    if (x.vs === 'cleaning') {
+      const pr = n('cleaning_progress'), ar = n('cleaned_area'), tm = n('cleaning_time');
+      if (isNum(pr)) info.push(`<b class="num">${fmt(pr)} %</b> ${tr('rbDone')}`);
+      if (isNum(ar)) info.push(`<b class="num">${fmt(ar)} m²</b>`);
+      if (isNum(tm)) info.push(`<b class="num">${fmt(tm)} min</b>`);
+    }
+    const chg = this.ok(e('binary_sensor', 'charging_state'));
+    const head = `<div class="acu ${busy ? 'on' : ''}"><div class="hd"><em>${esc(x.stTxt)}</em>${x.sub ? `<span>${esc(x.sub)}</span>` : ''}</div>
+      <div class="acp">${ic('bat')}<b class="num">${isNum(x.bat) ? fmt(x.bat) + ' %' : '–'}</b>${chg && chg.state === 'on' ? ' ' + tr('rbCharging') : ''}${info.length ? ' · ' + info.join(' · ') : ''}</div>
+      ${x.err ? `<div class="rbe">${esc(x.err)}</div>` : ''}
+      <div class="rbb">
+        ${x.vs === 'cleaning' ? `<button data-rb="pause">${tr('rbPause')}</button>` : `<button class="pri" data-rb="start">${x.vs === 'paused' ? tr('rbResume') : tr('rbStart')}</button>`}
+        <button data-rb="home" ${x.vs === 'docked' ? 'disabled' : ''}>${tr('rbHome')}</button>
+        ${this.st(e('button', 'start_auto_empty')) ? `<button data-rb="empty">${tr('rbEmpty')}</button>` : ''}
+      </div></div>`;
+    /* rooms */
+    const rooms = Object.keys(this._hass.states).map((id) => { const m = id.match(new RegExp(`^select\\.${x.p}_room_(\\d+)_name$`)); return m ? { seg: +m[1], name: this.ok(id)?.state } : null; })
+      .filter((r) => r && r.name).sort((a, b) => a.seg - b.seg);
+    const cur = val('current_room');
+    const roomsH = rooms.length ? `<div class="rbs"><h4>${tr('rbRooms')}</h4><div class="rbr">${rooms.map((r) => `<button data-rb="room" data-v="${r.seg}" class="${this._rbPend === r.seg ? 'pend' : ''} ${x.vs === 'cleaning' && cur === r.name ? 'on' : ''}">${esc(r.name)}${this._rbPend === r.seg ? `<small>${tr('rbSure')}</small>` : ''}</button>`).join('')}</div></div>` : '';
+    /* station */
+    const stn = [['clean_water_tank_status', 'rbClean'], ['dirty_water_tank_status', 'rbDirty'], ['dust_bag_status', 'rbBag'], ['self_wash_base_status', 'rbBase'], ['low_water_warning', 'rbLow']]
+      .map(([k, l]) => { const v = val(k); return v == null ? '' : `<div><span>${tr(l)}</span><b>${esc(this._robTxt(v))}</b></div>`; }).join('');
+    /* consumables, % left */
+    const cons = [['main_brush_left', 'rbMain'], ['side_brush_left', 'rbSide'], ['filter_left', 'rbFilter'], ['sensor_dirty_left', 'rbSensor'], ['wheel_dirty_left', 'rbWheel'], ['mop_pad_left', 'rbMop']]
+      .map(([k, l]) => { const v = n(k); if (!isNum(v)) return ''; const c = v <= 10 ? 'bad' : v <= 25 ? 'warn' : '';
+        return `<div class="rbc ${c}"><span>${tr(l)}</span><i><u style="width:${Math.max(0, Math.min(100, v))}%"></u></i><b class="num">${fmt(v)} %</b></div>`; }).join('');
+    /* map picture: only replaced when the camera gives a new picture, so it doesn't flicker */
+    const cam = this.ok(e('camera', 'map')), pic = cam && cam.attributes.entity_picture;
+    const mapH = pic ? `<div class="rbm"><img alt="${tr('rbMap')}" src="${esc(pic)}"></div>` : '';
+    this.set('rb_body', `${head}${roomsH}${stn ? `<div class="rbs"><h4>${tr('rbStation')}</h4><div class="rbt">${stn}</div></div>` : ''}${cons ? `<div class="rbs"><h4>${tr('rbCons')}</h4>${cons}</div>` : ''}${mapH}`);
+    this.set('rb_sum', isNum(x.bat) ? `${fmt(x.bat)} %` : '');
+  }
+  async _robAct(act, v) {
+    const x = this._robInfo(); if (!x) return;
+    const msg = (t, err) => { const m = this.$('#rb_msg'); if (m) { m.textContent = t; m.classList.toggle('err', !!err); } };
+    const vac = { entity_id: `vacuum.${x.p}` };
+    try {
+      if (act === 'start') await this._hass.callService('vacuum', 'start', vac);
+      else if (act === 'pause') await this._hass.callService('vacuum', 'pause', vac);
+      else if (act === 'home') await this._hass.callService('vacuum', 'return_to_base', vac);
+      else if (act === 'empty') await this._hass.callService('button', 'press', { entity_id: x.e('button', 'start_auto_empty') });
+      else if (act === 'room') {
+        const seg = +v;
+        if (this._rbPend !== seg) { this._rbPend = seg; clearTimeout(this._rbT); this._rbT = setTimeout(() => { this._rbPend = null; this._rob(); }, 4000); this._rob(); return; }   // second tap starts
+        this._rbPend = null; clearTimeout(this._rbT);
+        await this._hass.callService('dreame_vacuum', 'vacuum_clean_segment', { ...vac, segments: [seg] });
+      }
+      msg(tr('rbSent'));
+    } catch (e) { msg(tr('rbFail', (e && e.message) || e), true); }
+    this._rob();
+  }
   _car() {
     const x = this.carInfo(); if (!x) return;
     const zone = x.home ? tr('atHome') : x.zone === 'not_home' || !x.zone ? tr('away') : (this._hass.states[`zone.${x.zone}`]?.attributes?.friendly_name || x.zone);
@@ -1185,17 +1455,27 @@ class CasaPanel extends HTMLElement {
     const en = this.ok(p.enabled), on = !!en && en.state === 'on', s = this.hhmm(p.start), e = this.hhmm(p.stop);
     const now = d.getHours() * 60 + d.getMinutes(), dow = d.getDay(), dayOk = !p.weekdays || (dow >= 1 && dow <= 5);
     const inside = s !== null && e !== null && s !== e && (s < e ? now >= s && now < e : now >= s || now < e);   // same rule as the script
-    return { on, na: !en, s, e, run: on && dayOk && inside };
+    let run = on && dayOk && inside, skip = '';
+    if (run) {   // the Wilo script may skip a program that is not needed (its reason says so)
+      const lbl = `${this.clock(s)}-${this.clock(e)}`;
+      for (const x of ((this._cfg.heating || {}).equipment || [])) {
+        const w = x.reason && this.ok(x.reason); if (!w) continue;
+        const m = /^Program\s+(\d\d:\d\d)\s*[–-]\s*(\d\d:\d\d)\s+(sarit|sărit|oprit mai devreme)/i.exec(w.state);
+        if (m && `${m[1]}-${m[2]}` === lbl) { skip = /oprit/i.test(m[3]) ? 'early' : 'skip'; run = false; break; }
+      }
+    }
+    return { on, na: !en, s, e, run, skip };
   }
   _programs() {
     const list = ((this._cfg.heating || {}).programs) || [], box = this.$('#pg_list'); if (!box || !list.length) return;
     const st = list.map((p) => this.progState(p));
     // summary
     this.set('pg_list', list.map((p, k) => { const x = st[k];
-      return `<div class="pr ${x.run ? 'run' : x.on ? 'en' : 'off'}"><div><b>${esc(p.name || `Program ${k + 1}`)}</b><span class="num">${p.weekdays ? tr('weekdays') : tr('daily')} · ${this.clock(x.s)}–${this.clock(x.e)}</span></div><em>${x.na ? tr('unavailable') : x.run ? tr('pRunning') : x.on ? tr('pEnabled') : tr('pDisabled')}</em></div>`; }).join(''));
+      return `<div class="pr ${x.run ? 'run' : x.skip ? 'skp' : x.on ? 'en' : 'off'}"><div><b>${esc(p.name || `Program ${k + 1}`)}</b><span class="num">${p.weekdays ? tr('weekdays') : tr('daily')} · ${this.clock(x.s)}–${this.clock(x.e)}</span></div><em>${x.na ? tr('unavailable') : x.run ? tr('pRunning') : x.skip ? tr(x.skip === 'early' ? 'pEarly' : 'pSkipped') : x.on ? tr('pEnabled') : tr('pDisabled')}</em></div>`; }).join(''));
     const run = list.filter((p, k) => st[k].run);
     this._progRun = run.length;
-    let sum = run.length ? tr('runningNow', run.map((p) => esc(p.name)).join(', ')) : '';
+    const skp = list.filter((p, k) => st[k].skip);
+    let sum = run.length ? tr('runningNow', run.map((p) => esc(p.name)).join(', ')) : skp.length ? tr('skippedNow', skp.map((p) => esc(p.name)).join(', ')) : '';
     if (!sum) {   // the next start among the enabled programs
       let best = null; const now = new Date();
       list.forEach((p, k) => { if (!st[k].on || st[k].s === null) return;
@@ -1270,6 +1550,7 @@ class CasaPanel extends HTMLElement {
     this.set('c_bat', isNum(v.soc) ? `${fmt(v.soc)} %` : fmtW(v.bat));
     this.set('c_bat_l', !isNum(v.bat) || Math.abs(v.bat) < 30 ? tr('battery') : v.bat > 0 ? tr('charging', fmtW(v.bat)) : tr('discharging', fmtW(-v.bat)));
     this.set('c_grid', isNum(v.grid) ? fmtW(Math.abs(v.grid)) : '–');
+    if (this._inv()) { const iv = this._ivNow(); this.set('c_inv', iv.v); this.set('c_inv_l', iv.l); if (this.$('#ivm') && !this.$('#ivm').hidden) this._ivDraw(); }
     this.set('c_grid_l', !isNum(v.grid) || Math.abs(v.grid) < 30 ? tr('grid') : v.grid > 0 ? tr('gridImport') : tr('gridExport'));
     // flow
     const go = (id, on, rev) => { const p = this.$('#' + id); if (p) { p.classList.toggle('go', !!on); p.classList.toggle('rev', !!rev); } };
@@ -1318,6 +1599,7 @@ class CasaPanel extends HTMLElement {
       this.put(el, html);
     });
     this._heating = heating;
+    if (this.$('#thm') && !this.$('#thm').hidden) this._thDraw();
     this.set('h_sum', (c.thermostats || []).length ? tr('zonesHeating', heating) : '');
     // boiler room
     const h = c.heating || {};
@@ -1364,16 +1646,17 @@ class CasaPanel extends HTMLElement {
       const vs = x.value ? this.ok(x.value) : null, vn = vs ? parseFloat(vs.state) : NaN;
       const val = vs ? `${x.label ? esc(x.label) + ' ' : ''}<b class="num">${isNum(vn) ? fmt(vn, Math.abs(vn) < 100 ? 1 : 0) : esc(vs.state)}${vs.attributes.unit_of_measurement ? ' ' + esc(vs.attributes.unit_of_measurement) : ''}</b>` : '';
       const sub = [val, isNum(ms) ? (ms >= 60000 ? tr('ranToday', dur(ms)) : tr('notToday')) : ''].filter(Boolean).join(' · ');
+      const pw = this._acPow(x);
       const why = x.reason && this.ok(x.reason) ? this.ok(x.reason).state : '';
       const md = x.mode ? this.ok(x.mode) : null;
-      const html = `<i>${ic(x.icon || 'dev')}</i><span>${esc(x.name || s?.attributes?.friendly_name || x.entity)}${sub ? `<small>${sub}</small>` : ''}${why ? `<small class="why">${esc(why)}</small>` : ''}</span>`
+      const html = `<i>${ic(x.icon || 'dev')}</i><span>${esc(x.name || s?.attributes?.friendly_name || x.entity)}${sub ? `<small>${sub}</small>` : ''}${pw ? `<small class="eqp">${pw}</small>` : ''}${why ? `<small class="why">${esc(why)}</small>` : ''}</span>`
         + (md ? `<button class="eqm ${/^auto/i.test(md.state) ? '' : 'man'}" data-eqmode="${k}" aria-expanded="${this._eqOpen === k}">${esc(md.state)}</button>` : '')
         + `<em>${na ? tr('unavailable') : on ? tr('on') : tr('off')}</em>`;
       this.put(el, html);
     });
     if (this._eqOpen != null) this._eqOpts();
     this.set('r_sum', (h.equipment || []).length ? tr('running', running, (h.equipment || []).length) : '');
-    this._bill(); this._devices(); this._lights(); this._acs(); this._car(); this._carControls(); this._alerts(v, pt); this._programs(); this._mnav();
+    this._bill(); this._devices(); this._lights(); this._acs(); this._dhm(); this._cns(); this._car(); this._carControls(); this._rob(); this._alerts(v, pt); this._programs(); this._mnav();
     if (this._wxEl) this._wxEl.hass = this._hass;
     this._balance();
   }
@@ -1390,12 +1673,15 @@ class CasaPanel extends HTMLElement {
       if (x.days < 0) add(true, 'bill', tr('aOverdue', who, sum));
       else if (x.days <= 3) add(false, 'bill', tr('aDue', who, x.days, sum));
     }
+    { const r = this.ok('sensor.rezumat_incalzire'), d = r && pdate(r.state), made = r && (Date.parse(r.attributes.generat || '') || (d ? d.getTime() + 20 * 36e5 : NaN));   // weekly heating summary: offered for 24 h after it is made (its own time stamp: last_changed resets on every HA restart)
+      if (d && isNum(made) && (Date.now() - made) < 864e5) out.push(`<button class="al" data-rap>${ic('chart')}<span>${tr('rpAlert', dfmt(d))}</span></button>`); }
     if (isNum(v.soc) && v.soc < (lim.soc ?? 20) && !(v.bat > 30)) add(v.soc <= (+this.e.battery_reserve || 0) + 2, 'bat', tr('aBattery', fmt(v.soc)), this.e.soc);
     if (isNum(pt) && pt < (lim.puffer ?? 35)) add(false, 'thermo', tr('aPuffer', fmt(pt, 1)));
     for (const x of (c.heating || {}).equipment || []) {
       const s = this.ok(x.entity); if (!x.alert || !s || s.state !== 'on') continue;
       add(false, x.icon || 'flame', tr('aRunning', esc(x.name || s.attributes.friendly_name || x.entity), dur(now - Date.parse(s.last_changed || now))));
     }
+    const rbx = this._robInfo(); if (rbx && rbx.err) add(true, 'robot', `${esc(rbx.name)}: ${esc(rbx.err)}`, rbx.e('sensor', 'error'));
     const car = this.carInfo();
     if (car) {
       for (const y of car.tyres) {
@@ -1425,11 +1711,21 @@ class CasaPanel extends HTMLElement {
     const due = this.attr(fr, 'scadenta') ?? this.attr(sold, 'data scadentei');
     const open = this.attr(fr, 'total neachitat');
     // "Total neachitat" is only what is past due; whether the bill is paid comes from the balance
-    const paid = money(s) === 0 || (!isNum(money(s)) && /achitat/i.test(st) && !/neachitat/i.test(st));
+    // a negative balance = paid more than owed (credit carried to the next bill): paid, not overdue
+    const paid = money(s) <= 0.005 || (!isNum(money(s)) && /achitat/i.test(st) && !/neachitat/i.test(st));
     const m = /(\d{1,2})[./-](\d{1,2})[./-](\d{4})/.exec(String(due || ''));
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const days = m ? Math.round((new Date(+m[3], +m[2] - 1, +m[1]).getTime() - today.getTime()) / 864e5) : NaN;
-    return { s, st, due, open, paid, days, last: this.attr(fr, 'ultima factura emisa', 'ultima factura') ?? this.attr(sold, 'suma ultimei facturi') };
+    return { s, st, due, open, paid, days, last: this.attr(fr, 'ultima factura emisa', 'ultima factura') ?? this.attr(sold, 'suma ultimei facturi'), credit: this.creditInfo(c) };
+  }
+  /* prosumer credit of a contract (estimated from the "report" bills), from a sensor named after the contract:
+     sensor.<name>_credit_prosumator_hidroelectrica or sensor.hidroelectrica_<id>_credit_prosumator */
+  creditInfo(c) {
+    const slug = String(c.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const s = [slug && `sensor.${slug}_credit_prosumator_hidroelectrica`, `sensor.hidroelectrica_${c.id}_credit_prosumator`].map((id) => id && this.ok(id)).find(Boolean);
+    if (!s || !isNum(parseFloat(s.state))) return null;
+    const a = s.attributes || {};
+    return { v: parseFloat(s.state), n: a.numar_facturi_report, until: a.termen_plata_regularizare };
   }
   /* "plină în 2 h 10 min" / "ține ~14 h" from the capacity, the charge and the battery power */
   batTime(v) {
@@ -1450,16 +1746,58 @@ class CasaPanel extends HTMLElement {
     const cell = ([l, x]) => `<div><span>${l}</span><b class="num">${typeof x === 'string' ? x : f(x)}</b></div>`;
     this.set('f_today', rows.length || fcRows.length ? `<p class="sub">${tr('today')}</p><div class="legend">${rows.concat(fcRows).map(cell).join('')}</div>` : '');
   }
+  /* other bills (Utilități România and the like): from an account's "…_de_plata" sensor and the sensors next to it */
+  xbill(x) {
+    const s = this.ok(x.entity); if (!s) return null;
+    // siblings share the prefix and HA's "_2", "_3" … suffix: sensor.x_de_plata_2 -> sensor.x_valoare_ultima_factura_2
+    const m = /^(.*)_de_plata(_\d+)?$/.exec(x.entity), base = m ? m[1] : x.entity, n = (m && m[2]) || '';
+    const g = (suf) => this.ok(base + suf + n);
+    const sa = s.attributes || {}, last = g('_valoare_ultima_factura'), la = (last && last.attributes) || {};
+    let amt = parseFloat(s.state);
+    // nothing to pay, but a negative balance (paid ahead / prosumer credit) is worth showing
+    if (!(amt > 0.005)) { const sold = [g('_sold_factura'), g('_sold_curent')].map((q) => (q ? parseFloat(q.state) : NaN)).find((v) => isNum(v) && v < -0.005); if (isNum(sold)) amt = sold; }
+    const paid = !(amt > 0.005);
+    let dueS = g('_urmatoarea_scadenta');
+    // an account with several numbers (e.g. Orange): the account-level "next due date" can stay empty while the
+    // number that carries the invoice has it -> take the latest date among that provider's per-number sensors
+    if (!pdate(dueS?.state)) {
+      const prov = /^sensor\.(?:[a-z0-9]+_)*?([a-z]+)$/.exec(base); const tok = prov && prov[1];
+      if (tok && tok.length > 2 && !/^(cont|account|plata)$/.test(tok)) {
+        const re = new RegExp(`^sensor\\.(?:[a-z0-9]+_)*${tok}_(?:[a-z0-9]+_)*urmatoarea_scadenta(?:_\\d+)?$`);
+        const c = Object.keys(this._hass.states).filter((id) => re.test(id)).map((id) => this._hass.states[id]).filter((q) => pdate(q.state)).sort((p2, q2) => pdate(q2.state) - pdate(p2.state));
+        if (c.length) dueS = c[0];
+      }
+    }
+    const da = (dueS && dueS.attributes) || {};
+    const due = pdate(dueS?.state) || pdate(la.due_date) || pdate(sa.due_date);
+    const issued = pdate(g('_data_ultima_factura')?.state) || pdate(la.issue_date) || pdate(sa.issue_date) || pdate(da.issue_date);
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+    return { name: x.name || sa.friendly_name || x.entity, amt, paid, due, issued, last: last ? parseFloat(last.state) : NaN,
+      days: !paid && due ? Math.round((due - d0) / 864e5) : NaN, pdf: la.pdf_url || sa.pdf_url || '' };
+  }
   _bill() {
-    const list = this._cfg.hidro || [];
-    if (!list.length) { this.set('bill', `<p class="empty">${tr('pickContracts')}</p>`); return; }
-    this.set('bill', `<div class="bills">${list.map((c) => {
+    const list = this._cfg.hidro || [], extra = this._cfg.bills || [];
+    if (!list.length && !extra.length) { this.set('bill', `<p class="empty">${tr('pickContracts')}</p>`); return; }
+    let total = 0;
+    const hid = list.map((c) => {
       const head = `<div class="bh"><b>${esc(c.name || c.id)}</b><span>${esc(c.id)}</span></div>`;
       const x = this.billInfo(c);
       if (!x) return `<div class="b1">${head}<p class="empty">${tr('noBillData')}</p></div>`;
-      return `<div class="b1">${head}<div class="big num ${x.paid ? 'ok' : 'due'}">${esc(x.s ?? '–')}</div><div class="note" style="margin-top:2px">${esc(x.st)}</div>
-        <div class="kv"><span>${tr('lastBill')}</span><b>${esc(x.last ?? '–')}</b><span>${tr('due')}</span><b>${esc(x.due ?? '–')}</b><span>${tr('unpaid')}</span><b>${esc(x.open ?? '–')}</b></div></div>`;
-    }).join('')}</div>`);
+      if (!x.paid && money(x.s) > 0) total += money(x.s);
+      return `<div class="b1">${head}<div class="big num ${x.paid ? 'ok' : (isNum(x.days) && x.days < 0) || money(x.open) > 0.005 ? 'over' : 'soon'}">${esc(x.s ?? '–')}</div><div class="note" style="margin-top:2px">${esc(money(x.s) < -0.005 ? `${tr('billAhead')}${x.st ? ' · ' + x.st : ''}` : x.st)}</div>
+        <div class="kv"><span>${tr('lastBill')}</span><b>${esc(x.last ?? '–')}</b><span>${tr('due')}</span><b>${esc(x.due ?? '–')}</b><span>${tr('unpaid')}</span><b>${esc(x.open ?? '–')}</b>${x.credit ? `<span>${tr('credit')}</span><b class="pcred">≈ ${fmt(Math.abs(x.credit.v) < 0.005 ? 0 : x.credit.v, 2)} lei</b>` : ''}</div>${x.credit ? `<div class="note">${tr('creditNote', x.credit.n, x.credit.until)}</div>` : ''}</div>`;
+    });
+    const oth = extra.map((x) => {
+      const b = this.xbill(x);
+      if (!b) return `<div class="b1"><div class="bh"><b>${esc(x.name || x.entity)}</b></div><p class="empty">${tr('unavailable')}</p></div>`;
+      if (!b.paid && isNum(b.amt)) total += b.amt;
+      const st = b.amt < -0.005 ? tr('billAhead') : b.paid ? tr('billPaid') : isNum(b.days) && b.days < 0 ? tr('billLate', -b.days) : isNum(b.days) ? tr('billIn', b.days) : tr('billDue');
+      return `<div class="b1"><div class="bh"><b>${esc(b.name)}</b></div><div class="big num ${b.paid ? 'ok' : isNum(b.days) && b.days < 0 ? 'over' : 'soon'}">${lei(b.amt < -0.005 ? b.amt : b.paid ? 0 : b.amt)}</div><div class="note" style="margin-top:2px">${esc(st)}</div>
+        <div class="kv"><span>${tr('lastBill')}</span><b>${isNum(b.last) ? lei(b.last) + (b.issued ? ` ${tr('billFrom')} ${dfmt(b.issued)}` : '') : '–'}</b><span>${tr('due')}</span><b>${b.due ? dfmt(b.due) : '–'}</b></div>
+        ${b.pdf ? `<a class="bpdf" href="${esc(b.pdf)}" target="_blank" rel="noopener">${tr('viewBill')}</a>` : ''}</div>`;
+    });
+    this.set('bill', `<div class="bills">${hid.concat(oth).join('')}</div>`);
+    if (extra.length) this.set('bill_sum', total > 0.005 ? tr('billTotal', lei(total)) : tr('tAll'));
   }
   /* monthly balance: month totals of the daily import/export/production/use counters from HA's long-term
      statistics (no extra sensors), priced with the import and export prices set in Configure. Reloaded hourly. */
@@ -1479,6 +1817,12 @@ class CasaPanel extends HTMLElement {
           const o = (months[m] = months[m] || { d: new Date(d.getFullYear(), d.getMonth(), 1) });
           if (isNum(+x.change)) o[k] = (o[k] || 0) + +x.change;
         }
+      }
+      // months typed in by hand (from the Deye app) where HA has no statistics
+      for (const x of (this._cfg.bal_extra || [])) {
+        const [y, mo] = String(x.m).split('-').map(Number), key = y * 12 + mo - 1;
+        if (!y || !mo || (months[key] && (isNum(months[key].imp) || isNum(months[key].exp)))) continue;
+        months[key] = { d: new Date(y, mo - 1, 1), pv: x.pv, load: x.load, imp: x.imp, exp: x.exp, man: true };
       }
       this._bal = { rows: Object.values(months).filter((o) => isNum(o.imp) || isNum(o.exp)).sort((a, b) => b.d - a.d), at: Date.now() };
     } catch (e) { this._bal = { err: tr('balErr', esc(e && e.message ? e.message : String(e))), at: Date.now() }; }
@@ -1505,9 +1849,9 @@ class CasaPanel extends HTMLElement {
     box.innerHTML = `<div class="bsum"><div><div class="big num">${lei(cur.save)} lei</div><span>${tr('balNow')} (${esc(mon(cur.d))})</span></div>
         <span>${tr('balNet')} <b class="num">${lei(cur.cost)} lei</b></span>${isNum(cur.self) ? `<span>${tr('balAuto')} <b class="num">${fmt(cur.self)} %</b></span>` : ''}</div>
       <div class="btw"><table class="btb"><thead><tr><th>${tr('balMonth')}</th>${has('pv') ? `<th class="nx">${tr('balProd')}</th>` : ''}<th class="nx">${tr('balCons')}</th><th>${tr('balImp')}</th><th>${tr('balExp')}</th><th>${tr('balCost')}</th><th>${tr('balSave')}</th></tr></thead>
-      <tbody>${rows.map((r, i) => `<tr class="${i ? '' : 'cur'}"><td>${esc(mon(r.d))}</td>${has('pv') ? `<td class="nx">${kwh(r.pv)}</td>` : ''}<td class="nx">${kwh(r.cons)}</td><td>${kwh(r.imp)}</td><td>${kwh(r.exp)}</td><td>${lei(r.cost)}</td><td class="sv">${lei(r.save)}</td></tr>`).join('')}</tbody>
+      <tbody>${rows.map((r, i) => `<tr class="${i ? '' : 'cur'}"><td>${esc(mon(r.d))}${r.man ? ' *' : ''}</td>${has('pv') ? `<td class="nx">${kwh(r.pv)}</td>` : ''}<td class="nx">${kwh(r.cons)}</td><td>${kwh(r.imp)}</td><td>${kwh(r.exp)}</td><td>${lei(r.cost)}</td><td class="sv">${lei(r.save)}</td></tr>`).join('')}</tbody>
       <tfoot><tr><td>${tr('balTotal')}</td>${has('pv') ? `<td class="nx">${kwh(sum('pv'))}</td>` : ''}<td class="nx">${kwh(sum('cons'))}</td><td>${kwh(sum('imp'))}</td><td>${kwh(sum('exp'))}</td><td>${lei(sum('cost'))}</td><td class="sv">${lei(sum('save'))}</td></tr></tfoot></table></div>
-      <p class="bnote">kWh · lei. ${tr('balNote', fmt(pi, 2), fmt(pe, 2))}</p>`;
+      <p class="bnote">kWh · lei. ${tr('balNote', fmt(pi, 2), fmt(pe, 2))}${rows.some((r) => r.man) ? ' ' + tr('balManual') : ''}</p>`;
   }
   /* weather pop-up: Clock Weather Card (HACS) opened from the weather in the top corner. The card is loaded from
      its dashboard resource (or HACS' usual path) if no dashboard has loaded it yet; without it, a hint and the
@@ -1524,6 +1868,234 @@ class CasaPanel extends HTMLElement {
     }
     await this._wxImport;
     try { await Promise.race([customElements.whenDefined(T), new Promise((_, no) => setTimeout(no, 6000))]); return true; } catch (e) { this._wxImport = null; return false; }
+  }
+  /* inverter settings (ha-solarman Deye entities, found by their names): time of use with its 6 programs, grid charging,
+     battery limits and work mode. Changes are only staged in the dialog and written to the inverter on "Save" (twice:
+     the second press confirms), so a stray tap never changes the inverter. Admins only. */
+  _inv() {
+    if (this._ivBase !== undefined) return this._ivBase;
+    const st = (this._hass && this._hass.states) || {};
+    if (!Object.keys(st).length) return '';
+    const id = Object.keys(st).find((k) => /^select\..*_time_of_use$/.test(k) && st[k.replace(/^select\./, 'time.').replace(/_time_of_use$/, '_program_1_time')]);
+    this._ivBase = id ? id.replace(/^select\./, '').replace(/_time_of_use$/, '') : '';
+    return this._ivBase;
+  }
+  _ivId(dom, suf) { return `${dom}.${this._inv()}_${suf}`; }
+  _ivVal(id) { const s = this._ivS || {}; return id in s ? s[id] : this.ok(id)?.state; }
+  _ivProgs() {
+    return [1, 2, 3, 4, 5, 6].map((i) => ({ i, time: this._ivId('time', `program_${i}_time`), power: this._ivId('number', `program_${i}_power`),
+      soc: this._ivId('number', `program_${i}_soc`), chg: this._ivId('select', `program_${i}_charging`) }));
+  }
+  _ivCur() {   // the program running now: the last one whose start time has passed (before the first: the last one)
+    const pg = this._ivProgs(), m = new Date(), now = m.getHours() * 60 + m.getMinutes();
+    const mins = pg.map((x) => { const t = String(this.ok(x.time)?.state || ''); const q = /^(\d+):(\d+)/.exec(t); return q ? +q[1] * 60 + +q[2] : null; });
+    let cur = -1, best = -1;
+    mins.forEach((v, k) => { if (v != null && v <= now && v >= best) { best = v; cur = k; } });
+    if (cur < 0) { let mx = -1; mins.forEach((v, k) => { if (v != null && v >= mx) { mx = v; cur = k; } }); }
+    return cur;
+  }
+  _ivNow() {
+    const tou = this.ok(this._ivId('select', 'time_of_use'));
+    if (!tou) return { v: '–', l: tr('ivTitle') };
+    const on = !/^(disabled?|off|dezactivat)$/i.test(tou.state);
+    if (!on) return { v: tr('ivTouOff'), l: tr('ivTitle') };
+    const k = this._ivCur(), x = this._ivProgs()[k], soc = x && this.ok(x.soc)?.state, chg = x && this.ok(x.chg)?.state;
+    return { v: k >= 0 ? `P${k + 1} · ${isNum(+soc) ? fmt(+soc) + ' %' : '–'}` : '–', l: `${tr('ivTitle')} · ${chg && !/^(disabled?|none|off)$/i.test(chg) ? tr('ivGridChg') : 'TOU'}` };
+  }
+  /* ---------- thermostat window: dial with − / +, state, humidity, heat demand today, last 24 h chart */
+  _thOpen(k) { const m = this.$('#thm'); if (!m) return; this._thK = k; this._thPend = null; this._thErr = ''; m.hidden = false; this._thDraw(true); this.$('#thx')?.focus(); }
+  _thClose() { const m = this.$('#thm'); if (m) m.hidden = true; clearTimeout(this._thTimer); this._thK = null; }
+  _thHeatRows(t) {   // [[ms, on]] of the zone's heat demand, oldest first
+    const isOn = /^(on|true|1|pornit|heating|da|yes)$/i;
+    return t.heat ? this.rows(t.heat).map(([ms, st]) => [ms, isOn.test(st)]) : this.rows(t.entity).map(([ms, st, a]) => [ms, !!a && a.hvac_action === 'heating']);
+  }
+  _thStep(d) {
+    const t = (this._cfg.thermostats || [])[this._thK], s = t && this.ok(t.entity); if (!s) return;
+    const a = s.attributes, step = 0.5,   // always half a degree, whatever step the thermostat reports
+      lo = isNum(parseFloat(a.min_temp)) ? parseFloat(a.min_temp) : 5, hi = isNum(parseFloat(a.max_temp)) ? parseFloat(a.max_temp) : 35;
+    const cur = this._thPend ?? parseFloat(a.temperature); if (!isNum(cur)) return;
+    this._thPend = Math.max(lo, Math.min(hi, Math.round((cur + d * step) / step) * step)); this._thErr = ''; this._thDraw();
+    clearTimeout(this._thTimer);   // send once the taps stop
+    this._thTimer = setTimeout(async () => {
+      const v = this._thPend;
+      try { await this._hass.callService('climate', 'set_temperature', { entity_id: t.entity, temperature: v }); }
+      catch (e) { this._thErr = tr('cmdErr', e && e.message ? e.message : e); this._thPend = null; this._thDraw(); return; }
+      const until = Date.now() + 15000, chk = () => { const x = this.st(t.entity); if (x && Math.abs(parseFloat(x.attributes.temperature) - v) < 0.05) { this._thPend = null; this._thDraw(); } else if (Date.now() < until && this._thK !== null) setTimeout(chk, 700); else { this._thPend = null; this._thDraw(); } };
+      chk();
+    }, 900);
+  }
+  async _thMode(m) {
+    const t = (this._cfg.thermostats || [])[this._thK]; if (!t) return;
+    try { await this._hass.callService('climate', 'set_hvac_mode', { entity_id: t.entity, hvac_mode: m }); this._thErr = ''; }
+    catch (e) { this._thErr = tr('cmdErr', e && e.message ? e.message : e); }
+    this._thDraw();
+  }
+  _thDraw(first) {
+    const box = this.$('#thcn'), t = (this._cfg.thermostats || [])[this._thK]; if (!box || !t) return;
+    const s = this.st(t.entity), a = (s && s.attributes) || {}, live = s && s.state !== 'unavailable' && s.state !== 'unknown';
+    const name = t.name || a.friendly_name || t.entity;
+    const cur = parseFloat(a.current_temperature), tgt = this._thPend ?? parseFloat(a.temperature), hum = parseFloat(a.current_humidity);
+    const hr = this._thHeatRows(t), heatNow = hr.length ? hr[hr.length - 1][1] : false;
+    const act = !live ? 'na' : s.state === 'off' ? 'off' : heatNow ? 'heating' : (a.hvac_action || 'idle');
+    const chip = act === 'na' ? tr('unavailable') : (T[L].action[act] || act);
+    // dial: 270° from min to max (clamped to a readable 10–30 °C)
+    const lo = Math.max(5, Math.min(isNum(parseFloat(a.min_temp)) ? parseFloat(a.min_temp) : 10, 14)), hi = Math.min(35, Math.max(isNum(parseFloat(a.max_temp)) ? Math.min(parseFloat(a.max_temp), 30) : 30, 26));
+    const R = 112, CX = 140, CY = 132, A0 = 135, A1 = 405, ang = (v) => A0 + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (A1 - A0);
+    const pt = (deg) => [CX + R * Math.cos(deg * Math.PI / 180), CY + R * Math.sin(deg * Math.PI / 180)];
+    const arc = (d0, d1) => { const [x0, y0] = pt(d0), [x1, y1] = pt(d1); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 ${d1 - d0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+    const dot = (v, cls, r) => { const [x, y] = pt(ang(v)); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" class="${cls}"/>`; };
+    const dial = `<svg viewBox="0 0 280 262" class="thd"><defs><linearGradient id="thg" x1="0" x2="1"><stop offset="0" stop-color="var(--grid)"/><stop offset=".55" stop-color="var(--bat)"/><stop offset="1" stop-color="var(--heat)"/></linearGradient></defs>
+      <path d="${arc(A0, A1)}" class="trk"/>${isNum(tgt) && s?.state !== 'off' ? `<path d="${arc(A0, Math.max(A0 + 0.5, ang(tgt)))}" class="val"/>` : ''}${isNum(cur) ? dot(cur, 'cu', 7) : ''}${isNum(tgt) && s?.state !== 'off' ? dot(tgt, 'sp', 11) : ''}</svg>`;
+    const diff = isNum(cur) && isNum(tgt) ? cur - tgt : NaN;
+    const dTxt = !isNum(diff) ? '–' : Math.abs(diff) < 0.25 ? tr('thOk') : diff > 0 ? tr('thAbove', fmt(diff, 1)) : tr('thBelow', fmt(-diff, 1));
+    // heat demand today
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0); const m0 = d0.getTime(), now = Date.now();
+    let ms = 0, starts = 0; hr.forEach(([t1, on], i) => { const b = i + 1 < hr.length ? hr[i + 1][0] : now, x = Math.max(t1, m0); if (on && b > x) ms += b - x; if (on && t1 >= m0 && (i === 0 || !hr[i - 1][1])) starts++; });
+    // today's chart: 00:00 → now
+    const W = 600, H = 130, T0 = m0, SPAN = Math.max(18e5, now - m0);
+    const ser = (pick) => { const r = this.rows(t.entity).map(([ms2, st, x]) => [Math.max(ms2, T0), pick(st, x)]).filter((q) => isNum(q[1]));
+      return r.filter((q, i) => i + 1 >= r.length || r[i + 1][0] > T0); };   // keep only the last value before midnight
+    const temp = ser((st, x) => parseFloat(x && x.current_temperature)), set = ser((st, x) => (st === 'off' ? NaN : parseFloat(x && x.temperature)));
+    const vals = [...temp, ...set].map((q) => q[1]); let cl = vals.length ? Math.floor(Math.min(...vals) - 0.5) : 18, ch = vals.length ? Math.ceil(Math.max(...vals) + 0.5) : 25; if (ch - cl < 3) ch = cl + 3;
+    const Y = (v) => (H - (v - cl) / (ch - cl) * H).toFixed(1), X = (ms2) => ((ms2 - T0) / SPAN * W).toFixed(1);
+    const stepPath = (pts) => { if (pts.length < 1) return ''; let d = ''; pts.forEach(([x, v], i) => { d += i ? `H${X(x)}V${Y(v)}` : `M${X(x)} ${Y(v)}`; }); return d + `H${W}`; };
+    const bands = []; hr.forEach(([t1, on], i) => { const b2 = i + 1 < hr.length ? hr[i + 1][0] : now; if (on && b2 > T0) bands.push([Math.max(t1, T0), b2]); });
+    const gl = []; for (let v = Math.ceil(cl); v <= ch; v += (ch - cl > 6 ? 2 : 1)) gl.push(v);
+    const hrs = (now - m0) / 36e5, every = hrs > 15 ? 6 : hrs > 7 ? 3 : hrs > 3 ? 2 : 1;
+    const tk = []; for (let hh = 0; hh <= 23; hh += every) { const ms2 = m0 + hh * 36e5; if (now - ms2 > SPAN * 0.14) tk.push(hh); }
+    const chart = temp.length ? `<div class="thch"><h4>${tr('thTodayCh')} <i style="color:var(--heat)">— ${tr('thRoom')}</i><i>- - ${tr('thSetL')}</i><i class="thb">▮ ${tr('thHeatL')}</i></h4>
+      <div class="thsv"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${gl.map((v) => `<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/>`).join('')}
+        ${bands.map(([x0, x1]) => `<rect x="${X(x0)}" y="0" width="${Math.max(1, X(x1) - X(x0))}" height="${H}" class="hb"/>`).join('')}
+        <path d="${stepPath(temp)}" class="ln"/>${set.length ? `<path d="${stepPath(set)}" class="st"/>` : ''}</svg>
+        ${gl.map((v) => `<span class="yl" style="top:${(Y(v) / H * 100).toFixed(1)}%">${v}°</span>`).join('')}</div>
+      <div class="thx">${tk.map((hh) => `<span style="left:${(X(m0 + hh * 36e5) / W * 100).toFixed(1)}%" class="${hh ? '' : 'z'}">${String(hh).padStart(2, '0')}:00</span>`).join('')}<span style="left:100%">${tr('acNow')}</span></div></div>` : (this._hist ? '' : `<p class="ivh">${tr('loading')}</p>`);
+    const modes = ['heat', 'auto', 'heat_cool', 'off'].filter((m) => (a.hvac_modes || []).includes(m));   // heating first, off last
+    const sending = this._thPend !== null && this._thPend !== undefined;
+    const html = `<h3>${ic('thermo')} ${esc(name)}</h3>
+      <div class="tht"><div class="thdl">${dial}<div class="thm"><span class="ths2 ${act}">${esc(chip)}</span><b class="num">${isNum(cur) ? fmt(cur, 1) : '–'}<sup>°C</sup></b><span>${s?.state === 'off' ? T[L].mode.off : `${tr('thSetL')} <b class="num">${isNum(tgt) ? fmt(tgt, 1) + '°' : '–'}</b>${sending ? ` · ${tr('thSending')}` : ''}`}</span></div>
+        <div class="thpm"><button data-thd="-1" ${live && s.state !== 'off' ? '' : 'disabled'} aria-label="−">−</button><button data-thd="1" ${live && s.state !== 'off' ? '' : 'disabled'} aria-label="+">+</button></div></div>
+        <div class="thi"><div class="tic"><span>${tr('thDiff')}</span><b class="${isNum(diff) && diff >= 1 ? 'wrn' : isNum(diff) && diff <= -1 ? 'cold' : ''}">${dTxt}</b></div>
+          ${isNum(hum) ? `<div class="tic"><span>${tr('thHum')}</span><b class="num">${fmt(hum)} %</b></div>` : ''}
+          <div class="tic"><span>${tr('thToday')}</span><b class="num">${this._hist ? dur(ms) : '–'}</b>${this._hist ? ` <small>· ${tr('thStarts', starts)}</small>` : ''}</div>
+          ${modes.length > 1 ? `<div class="thmd">${modes.map((m) => `<button data-thmode="${m}" class="${s && s.state === m ? 'sel' : ''}">${esc(T[L].mode[m] || m)}</button>`).join('')}</div>` : ''}
+          <button class="thmo" data-thmore="${esc(t.entity)}">${tr('thMore')} ›</button></div></div>
+      ${chart}${this._thErr ? `<p class="cmsg err">${esc(this._thErr)}</p>` : ''}`;
+    this.put(box, html);
+  }
+  _ivOpen() { const m = this.$('#ivm'); if (!m) return; this._ivS = {}; this._ivCf = false; this._ivMsg = ''; m.hidden = false; this._ivDraw(true); this.$('#ivx')?.focus(); }
+  _ivClose() { const m = this.$('#ivm'); if (m) m.hidden = true; this._ivS = {}; this._ivCf = false; }
+  _ivStage(id, v) {
+    this._ivS = this._ivS || {};
+    if (String(v) === String(this.ok(id)?.state)) delete this._ivS[id]; else this._ivS[id] = v;
+    this._ivCf = false; this._ivMsg = '';
+  }
+  _ivToggle(id, flag) {   // flip Grid or Gen and pick the charging option that has exactly that combination
+    const s = this.ok(id); if (!s) return;
+    const o = s.attributes.options || [], v = String(this._ivVal(id) || '');
+    const G = (x) => /grid|both/i.test(x), N = (x) => /gen|both/i.test(x);   // options: Disabled / Grid / Generator / Both
+    let g = G(v), n = N(v); if (flag === 'grid') g = !g; else n = !n;
+    const hit = o.find((x) => G(x) === g && N(x) === n);
+    if (hit) { this._ivStage(id, hit); this._ivDraw(true); }
+  }
+  _ivInput(t) {
+    const id = t && t.dataset && t.dataset.ivin; if (!id) return;
+    let v = t.value;
+    if (t.type === 'time') v = v ? (v.length === 5 ? v + ':00' : v) : this.ok(id)?.state;
+    if (t.type === 'number') { const a = this.ok(id)?.attributes || {}; let n = parseFloat(v); if (!isNum(n)) n = parseFloat(this.ok(id)?.state);
+      if (isNum(a.min)) n = Math.max(a.min, n); if (isNum(a.max)) n = Math.min(a.max, n); v = String(n); }
+    this._ivStage(id, v); this._ivDraw(true);
+  }
+  _ivDraw(force) {
+    const box = this.$('#ivc'); if (!box) return;
+    const foc = this.shadowRoot.activeElement;
+    if (!force && foc && box.contains(foc) && /INPUT|SELECT/.test(foc.tagName)) return;   // don't redraw under the user's fingers
+    const sig = Object.keys((this._hass || {}).states || {}).filter((k) => /^(number|select|switch|time)\./.test(k) && k.includes(this._inv() + '_')).map((k) => this._hass.states[k].state).join('|') + this._ivCur();
+    if (!force && sig === this._ivSig) return; this._ivSig = sig;
+    const adm = !!(this._hass && this._hass.user && this._hass.user.is_admin), dis = adm ? '' : 'disabled';
+    const S = this._ivS || {}, n = Object.keys(S).length;
+    const chg = (id) => (id in S ? 'chg' : '');
+    const unit = (id) => esc(this._hass.states[id]?.attributes?.unit_of_measurement || '');
+    const num = (id) => { const s = this.ok(id), s0 = this._hass.states[id];
+      if (!s && s0 && s0.state === 'unknown' && isNum(s0.attributes.max)) return `<input type="text" value="> ${fmt(s0.attributes.max)}" disabled title="${esc(tr('ivOver', fmt(s0.attributes.max)))}">`;
+      if (!s) return '–'; const a = s.attributes;
+      const raw = parseFloat(s.state);   // a negative value the integration reads as unsigned 16-bit (65516 = −20): show it, don't write it
+      if (isNum(raw) && raw > 32767 && raw < 65536 && !(isNum(a.max) && a.max > 32767)) return `<input type="number" value="${raw - 65536}" disabled title="${esc(tr('ivSigned'))}">`;
+      return `<input type="number" data-ivin="${esc(id)}" class="${chg(id)}" value="${esc(this._ivVal(id))}" ${isNum(a.min) ? `min="${a.min}"` : ''} ${isNum(a.max) ? `max="${a.max}"` : ''} step="${a.step || 1}" inputmode="decimal" ${dis}>`; };
+    const sel = (id) => { const s = this.ok(id); if (!s) return '–'; const v = this._ivVal(id);
+      return `<select data-ivin="${esc(id)}" class="${chg(id)}" ${dis}>${(s.attributes.options || []).map((o) => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`; };
+    const btns = (id) => { const s = this.ok(id); if (!s) return '–'; const v = this._ivVal(id);
+      return `<div class="ivb">${(s.attributes.options || []).map((o) => `<button class="${o === v ? 'on' : ''} ${o === v && id in S ? 'chg' : ''}" data-ivset="${esc(id)}" data-v="${esc(o)}" ${dis}>${esc(o)}</button>`).join('')}</div>`; };
+    const sw = (id) => { const s = this.ok(id); if (!s) return '–'; const v = this._ivVal(id);
+      return `<div class="ivb">${['on', 'off'].map((o) => `<button class="${o === v ? 'on' : ''} ${o === v && id in S ? 'chg' : ''}" data-ivset="${esc(id)}" data-v="${o}" ${dis}>${o === 'on' ? tr('ivOn') : tr('ivOff')}</button>`).join('')}</div>`; };
+    const row = (lbl, id, ctl, hint) => (this._hass.states[id] ? `<span>${lbl}${unit(id) ? ` (${unit(id)})` : ''}${hint ? `<small>${hint}</small>` : ''}</span>${ctl(id)}` : '');
+    const tm = (id) => { const s = this.ok(id); if (!s) return '–'; return `<input type="time" data-ivin="${esc(id)}" class="${chg(id)}" value="${esc(String(this._ivVal(id) || '').slice(0, 5))}" ${dis}>`; };
+    const cur = this._ivCur();
+    // like Deye Cloud: Grid / Gen toggles per program, mapped onto the integration's charging option (e.g. "Grid & Generator")
+    const tg = (id, flag) => { const s = this.ok(id); if (!s) return '–'; const v = String(this._ivVal(id) || ''), f = (x) => (flag === 'grid' ? /grid|both/i : /gen|both/i).test(String(x || '')), on = f(v);
+      return `<button class="tgl ${on ? 'on' : ''} ${on !== f(s.state) ? 'chg' : ''}" data-ivtg="${esc(id)}" data-f="${flag}" aria-pressed="${on}" ${dis}><i></i></button>`; };
+    const pg = this._ivProgs();
+    const progs = pg.map((x, k) => { const nx = pg[(k + 1) % pg.length], end = String(this._ivVal(nx.time) || '').slice(0, 5);
+      return `<tr class="${k === cur ? 'now' : ''}"><td><b>${x.i}</b></td><td>${tg(x.chg, 'grid')}</td><td>${tg(x.chg, 'gen')}</td><td>${tm(x.time)}</td><td class="ive">${esc(end || '–')}</td><td>${num(x.power)}</td><td>${num(x.soc)}</td></tr>`; }).join('');
+    const touId = this._ivId('select', 'time_of_use'), touS = this.ok(touId), touV = String(this._ivVal(touId) || ''), touOn = touS && !/^disabled?$/i.test(touV);
+    const touDays = touOn && !/^(week|enabled)$/i.test(touV) ? ` <small>${esc(touV)}</small>` : '';
+    const touCtl = touS ? `<button class="tgl ${touOn ? 'on' : ''} ${touId in S ? 'chg' : ''}" data-ivtou aria-pressed="${touOn}" ${dis}><i></i></button>${touDays}` : '–';
+    const I = (d, s2) => this._ivId(d, s2);
+    box.innerHTML = `<h3>${ic('inv')} ${tr('ivTitle')}</h3><p class="sub">${tr('ivSub')}</p>
+      <div class="ivs"><h4>${tr('ivTou')} ${touCtl}</h4>
+        <table class="ivt" style="margin-top:10px"><thead><tr><th>#</th><th>${tr('ivGridS')}</th><th>Gen</th><th>${tr('ivFrom')}</th><th>${tr('ivTo')}</th><th>${tr('ivPow')}</th><th>Batt %</th></tr></thead><tbody>${progs}</tbody></table>
+        <p class="ivh">${tr('ivTouHint')}</p></div>
+      <div class="ivs"><h4>${tr('ivGrid')}</h4><div class="ivr">
+        ${row(tr('ivGridOn'), I('switch', 'battery_grid_charging'), sw)}
+        ${row(tr('ivGridA'), I('number', 'battery_grid_charging_current'), num)}
+        ${row(tr('ivGridStart'), I('number', 'battery_grid_charging_start'), num, tr('ivGridStartH'))}
+      </div></div>
+      <div class="ivs"><h4>${tr('ivBat')}</h4><div class="ivr">
+        ${row(tr('ivLow'), I('number', 'battery_low_soc'), num, tr('ivLowH'))}
+        ${row(tr('ivRestart'), I('number', 'battery_restart_soc'), num)}
+        ${row(tr('ivShut'), I('number', 'battery_shutdown_soc'), num)}
+        ${row(tr('ivMaxC'), I('number', 'battery_max_charging_current'), num)}
+        ${row(tr('ivMaxD'), I('number', 'battery_max_discharging_current'), num)}
+      </div></div>
+      <div class="ivs"><h4>${tr('ivMode')}</h4><div class="ivr">
+        ${row(tr('ivWork'), I('select', 'work_mode'), sel)}
+        ${row(tr('ivPattern'), I('select', 'energy_pattern'), sel)}
+        ${row(tr('ivSell'), I('switch', 'export_surplus'), sw)}
+        ${row(tr('ivMaxSell'), I('number', 'export_surplus_power'), num, tr('ivMaxSellH'))}
+        ${row(tr('ivMaxSolar'), I('number', 'pv_power'), num, tr('ivMaxSolarH'))}
+        ${row(tr('ivZero'), I('number', 'zero_export_power'), num)}
+      </div></div>
+      <div class="ivf"><p class="${this._ivErr ? 'err' : ''}">${esc(this._ivMsg || (adm ? (n ? tr('ivPending', n) : tr('ivNoChg')) : tr('ivAdmin')))}</p>
+        ${n ? `<button id="iv_undo">${tr('ivUndo')}</button>` : ''}
+        ${adm ? `<button id="iv_save" class="go ${this._ivCf ? 'cf' : ''}" ${n && !this._ivBusy ? '' : 'disabled'}>${this._ivBusy ? tr('ivSaving') : this._ivCf ? tr('ivConfirm', n) : tr('ivSave')}</button>` : ''}</div>`;
+  }
+  async _ivSave() {
+    const S = this._ivS || {}, ids = Object.keys(S); if (!ids.length || this._ivBusy) return;
+    if (!this._ivCf) { this._ivCf = true; this._ivMsg = tr('ivSure'); this._ivErr = false; this._ivDraw(true); return; }
+    this._ivBusy = true; this._ivCf = false; this._ivErr = false; this._ivDraw(true);
+    const bad = [];
+    for (const id of ids) {
+      const d = id.split('.')[0], v = S[id];
+      try {
+        if (d === 'number') await this._hass.callService('number', 'set_value', { entity_id: id, value: v });
+        else if (d === 'select') await this._hass.callService('select', 'select_option', { entity_id: id, option: v });
+        else if (d === 'switch') await this._hass.callService('switch', v === 'on' ? 'turn_on' : 'turn_off', { entity_id: id });
+        else if (d === 'time') await this._hass.callService('time', 'set_value', { entity_id: id, time: v });
+        delete S[id];
+      } catch (e) { bad.push(this.ok(id)?.attributes?.friendly_name || id); }
+      await new Promise((r) => setTimeout(r, 400));   // one write at a time; the inverter bus is shared with the logger
+    }
+    this._ivBusy = false; this._ivErr = !!bad.length;
+    this._ivMsg = bad.length ? tr('ivFail', bad.join(', ')) : tr('ivDone');
+    this._ivDraw(true);
+  }
+  /* weekly heating summary (sensor.rezumat_incalzire from the istoric_incalzire package): a table of starts and hours */
+  _rpOpen() {
+    const m = this.$('#rpm'), r = this.ok('sensor.rezumat_incalzire'); if (!m) return;
+    const a = (r && r.attributes) || {}, rows = Array.isArray(a.randuri) ? a.randuri : [];
+    const body = rows.length ? `<table class="ivt rpt"><thead><tr><th>${tr('rpDev')}</th><th>${tr('rpStarts')}</th><th>${tr('rpHours')}</th><th>${tr('rpAvg')}</th></tr></thead><tbody>${rows.map((x) =>
+      `<tr><td>${esc(x.nume)}</td><td class="num">${esc(x.porniri)}</td><td class="num">${fmt(+x.ore, 1)} h</td><td class="num">${esc(x.medie_min)} min</td></tr>`).join('')}</tbody></table>` : `<p class="empty">${tr('rpNone')}</p>`;
+    this.set('rpc', `<h3>${ic('chart')} ${tr('rpTitle')}</h3><p class="sub">${a.de_la ? `${dfmt(pdate(a.de_la))} – ${dfmt(pdate(a.pana_la))}` : ''}${isNum(+a.exterior) ? ` · ${tr('rpOut', fmt(+a.exterior, 1))}` : ''}</p>${body}<p class="ivh">${tr('rpHint')}</p>`);
+    m.hidden = false; this.$('#rpx')?.focus();
   }
   async _wxOpen() {
     const c = this._cfg, m = this.$('#wxm'), box = this.$('#wxc'); if (!m || !box || !c.weather) return;
@@ -1561,11 +2133,14 @@ class CasaPanel extends HTMLElement {
     switch (k) {
       case 'flow': return [fmtW(v.load), `${tr('solar').toLowerCase()} ${fmtW(v.pv)} · ${isNum(v.soc) ? fmt(v.soc) + ' %' : '–'}`, v.bat > 30 || v.pv > 300 ? 'good' : ''];
       case 'bill': {
-        const due = (c.hidro || []).map((x) => [x, this.billInfo(x)]).filter(([, b]) => b && !b.paid);
+        const due = (c.hidro || []).map((x) => [x, this.billInfo(x)]).filter(([, b]) => b && !b.paid)
+          .concat((c.bills || []).map((x) => { const b = this.xbill(x); return [{ name: b && b.name }, b && { paid: b.paid, s: lei(b.amt), due: dfmt(b.due), days: b.days, open: 0 }]; }).filter(([, b]) => b && !b.paid));
         // red when a bill is past its due date (or something is left unpaid after it), yellow while still in term
         due.sort((x, y) => (isNum(x[1].days) ? x[1].days : 1e9) - (isNum(y[1].days) ? y[1].days : 1e9));
         const late = due.some(([, b]) => (isNum(b.days) && b.days < 0) || money(b.open) > 0);
-        return due.length ? [due[0][1].s ?? '–', `${due[0][0].name || due[0][0].id} · ${tr('due').toLowerCase()} ${due[0][1].due ?? '–'}`, late ? 'bad' : 'lit'] : [tr('tAll'), tr('tAllSub'), 'good'];
+        // the tile shows the sum of what is to pay (credits / paid-ahead balances are left out) and the nearest due date
+        const sum = due.reduce((a, [, b]) => { const v = money(b.s); return a + (isNum(v) && v > 0 ? v : 0); }, 0);
+        return due.length ? [lei(sum), '', late ? 'bad' : 'lit'] : [tr('tAll'), '', 'good'];
       }
       case 'heat': {
         return [this._heating ? tr('zonesHeating', this._heating).split(' ').slice(0, 2).join(' ') : tr('tIdle'), txt('h_sum'), this._heating ? 'hot' : ''];
@@ -1581,7 +2156,20 @@ class CasaPanel extends HTMLElement {
         const m = s.state, on = m !== 'off', t = s.attributes.temperature;
         return [`${T[L].hv[m] || m}${on && t != null ? ' ' + fmt(t) + '°' : ''}`, s.attributes.current_temperature != null ? tr('acRoom', `${fmt(s.attributes.current_temperature)}°`) : '', !on ? '' : m === 'heat' ? 'hot' : 'cool'];
       }
+      case 'dhm': {
+        const d = (c.dehum || [])[0], s = d && this.ok(d.entity); if (!s) return ['–', tr('unavailable'), 'bad'];
+        const h = parseFloat(s.attributes.current_humidity), on = s.state === 'on', md = d.mode && this.ok(d.mode);
+        const alarm = (d.alarms || []).some((a) => this.ok(a)?.state === 'on');
+        return [isNum(h) ? `${fmt(h, 0)} %` : (on ? tr('dhOn') : tr('dhOff')), alarm ? this._dhAlarms(d).join(', ') : `${on ? tr('dhOn') : tr('dhOff')}${md ? ' · ' + (T[L].dhModes[md.state] || md.state) : ''}`, alarm ? 'bad' : on ? 'cool' : ''];
+      }
+      case 'cns': {
+        const r = (c.loads || []).map((d) => this._cnState(d)), done = r.some((x) => x.cls === 'gata'), run = this._cnRun || 0;
+        const one = r.length === 1 && this._cnMeasured().length < 2 ? r[0] : null;
+        return [one ? one.txt : tr('acOn', run), '', done ? 'good' : run ? 'lit' : ''];
+      }
       case 'car': { const x = this.carInfo(); return x ? [isNum(x.soc) ? `${fmt(x.soc)} %` : '–', txt('car_sum'), isNum(x.soc) && x.soc < 30 ? 'bad' : 'good'] : ['–', '', '']; }
+      case 'rob': { const x = this._robInfo(); if (!x) return ['–', tr('unavailable'), 'bad'];
+        return [`${x.stTxt}${isNum(x.bat) ? ' · ' + fmt(x.bat) + ' %' : ''}`, x.err || x.sub, x.err ? 'bad' : x.vs === 'cleaning' || x.vs === 'returning' ? 'lit' : '']; }
       case 'dev': { const d = c.devices || [], down = d.filter((x) => !this.ok(x.entity)).length; return [down ? tr('down', down) : `${d.length}/${d.length}`, txt('d_sum'), down ? 'bad' : '']; }
       case 'bal': { const r = this._balRows && this._balRows[0];
         return r ? [`${fmt(r.save)} lei`, tr('tBalSub', fmt(r.cost)), r.save > 0 ? 'good' : ''] : ['–', '', '']; }
@@ -1616,9 +2204,16 @@ class CasaPanel extends HTMLElement {
     const list = this._cfg.ac || []; if (!list.length) return;
     this._acT = this._acT || {};
     let on = 0;
+    const a0 = (x) => x.attributes.friendly_name;
     const html = list.map((d, k) => {
       const s = this.ok(d.entity);
       if (!s) return `<div class="acu"><div class="hd"><b>${esc(d.name || d.entity)}</b><span>${tr('unavailable')}</span></div></div>`;
+      if (!d.entity.startsWith('climate.')) {   // only a metering plug for now (no IR control yet): on/off from the power draw
+        const p = d.power && this.ok(d.power), w = p ? +p.state : NaN, run = isNum(w) ? w > (d.on_w || 150) : s.state === 'on';
+        if (run) on++;
+        return `<div class="acu ${run ? 'on' : ''}"><div class="hd"><b>${esc(d.name || a0(s) || d.entity)}</b><em>${run ? tr('tRuns') : s.state === 'off' ? tr('acPlugOff') : tr('tIdle')}</em></div>
+          ${d.power || d.energy ? `<div class="acp" id="acp_${k}"></div>` : ''}</div>`;
+      }
       const a = s.attributes, mode = s.state, isOn = mode !== 'off'; if (isOn) on++;
       const t = this._acT[k] != null ? this._acT[k] : a.temperature;
       const cur = a.current_temperature != null ? tr('acRoom', `${fmt(a.current_temperature)}°`) : '';
@@ -1626,14 +2221,186 @@ class CasaPanel extends HTMLElement {
       const fans = a.fan_modes || [];
       const hvn = (m) => (T[L].hv[m] || m), fn = (m) => (T[L].fanM[String(m).toLowerCase()] || m);
       return `<div class="acu ${isOn ? 'on' : ''} ${mode === 'heat' ? 'heat' : ''}">
-        <div class="hd"><b>${esc(d.name || a.friendly_name || d.entity)}</b><em>${esc(hvn(mode))}${isOn && t != null ? ` · ${fmt(t)}°` : ''}</em><span>${cur}</span></div>
+        <div class="hd">${list.length > 1 ? `<b>${esc(d.name || a.friendly_name || d.entity)}</b>` : ''}<em>${esc(hvn(mode))}${isOn && t != null ? ` · ${fmt(t)}°` : ''}</em><span>${cur}</span></div>
+        ${d.power || d.energy ? `<div class="acp" id="acp_${k}"></div>` : ''}
         <div class="tt ${isOn ? '' : 'dim'}"><button data-ac="${k}" data-act="t" data-v="-1" aria-label="−">−</button><strong>${t != null ? fmt(t) + '°' : '–'}</strong><button data-ac="${k}" data-act="t" data-v="1" aria-label="+">+</button></div>
         <div class="row"><small>${tr('acMode')}</small>${modes.map((m) => `<button class="${m === mode ? 'on' : ''} ${m === 'heat' ? 'heat' : ''} ${m === 'off' ? 'off' : ''}" data-ac="${k}" data-act="mode" data-v="${esc(m)}">${esc(hvn(m))}</button>`).join('')}</div>
         ${fans.length ? `<div class="row"><small>${tr('acFan')}</small>${fans.map((m) => `<button class="${m === a.fan_mode ? 'on' : ''}" data-ac="${k}" data-act="fan" data-v="${esc(m)}">${esc(fn(m))}</button>`).join('')}</div>` : ''}
       </div>`;
     }).join('');
     this.set('ac_list', html);
+    list.forEach((d, k) => this.set('acp_' + k, this._acPow(d)));   // separate, so power changes don't rebuild the buttons
     this.set('ac_sum', tr('acOn', on));
+  }
+  /* other consumers on metering plugs (dryer …): text state from a state sensor (Usucă / Gata / Oprit) or, without one,
+     running when the power is above the threshold; power now and kWh today. Display only: no switch, so a tap can't stop a cycle. */
+  _cnState(d) {
+    const p = d.power && this.ok(d.power), w = p ? +p.state : NaN, sw = this.ok(d.entity), st = d.state && this.ok(d.state);
+    const wt = isNum(w) ? (w >= 1000 ? fmt(w / 1000, 2) + ' kW' : fmt(w, 0) + ' W') : '';
+    if (sw && d.heat) return sw.state === 'on' ? { txt: tr('tRuns'), cls: 'on', w: wt } : { txt: tr('tIdle'), cls: '', w: wt };
+    if (sw && (this._cfg.lights || []).some((l) => l.entity === d.entity)) return sw.state === 'on' ? { txt: tr('cnLitOn'), cls: 'on', w: wt } : { txt: tr('tIdle'), cls: '', w: wt };   // outdoor lights: on / idle
+    if (sw && sw.state === 'off') return { txt: tr('acPlugOff'), cls: '', w: wt };
+    if (st) { const v = String(st.state); const cls = /^(usuc|spăl|spal|rulea|run|dry|wash)/i.test(v) ? 'on' : /^(gata|done|finish)/i.test(v) ? 'gata' : ''; return { txt: v, cls, w: wt }; }
+    if (!isNum(w)) return { txt: sw ? tr('tIdle') : tr('unavailable'), cls: '', w: '' };
+    return w > (d.on_w || 250) ? { txt: tr('tRuns'), cls: 'on', w: wt } : { txt: tr('tIdle'), cls: '', w: wt };
+  }
+  _cns() {
+    const loads = this._cfg.loads || [], all = this._cnMeasured(); if (!loads.length && all.length < 2) return;
+    /* every other measured device (AC, heating equipment) shown as the same card as the appliances, sorted by power now */
+    const lk = new Set(loads.map((d) => d.power || d.energy)), pw = (d) => { const p = d.power && this.ok(d.power); return p && isNum(+p.state) ? +p.state : -1; };
+    const extra = all.filter((d) => !lk.has(d.power || d.energy)).map((d) => ({ name: d.name, power: d.power, energy: d.energy, entity: /^switch\./.test(d.entity || '') ? d.entity : '', heat: d.heat, on_w: 20 })).sort((a, b) => pw(b) - pw(a));
+    const list = loads.concat(extra);
+    let run = 0; this._cnRun = 0;
+    const html = list.map((d, k) => {
+      const x = this._cnState(d); if (x.cls === 'on') run++;
+      this._cnRun = run;
+      const st = d.state && this.ok(d.state), a = st ? st.attributes : {};
+      let last = '';
+      if (a.sfarsit && x.cls !== 'on') {
+        const t = new Date(a.sfarsit), hm = isNaN(t) ? '' : t.toLocaleTimeString(L === 'ro' ? 'ro-RO' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+        const dm = +a.durata_min, dur = isNum(dm) && dm > 0 ? `${Math.floor(dm / 60)} h ${String(Math.round(dm % 60)).padStart(2, '0')} min` : '';
+        last = [hm && tr('cnLast', hm), dur, isNum(+a.kwh_ciclu) && a.kwh_ciclu !== null && a.kwh_ciclu !== '' ? `${fmt(+a.kwh_ciclu, 2)} kWh` : ''].filter(Boolean).join(' · ');
+      } else if (a.inceput && x.cls === 'on') {
+        const t = new Date(a.inceput); if (!isNaN(t)) last = tr('cnSince', t.toLocaleTimeString(L === 'ro' ? 'ro-RO' : 'en-GB', { hour: '2-digit', minute: '2-digit' }));
+      }
+      return `<div class="acu ${x.cls}"><div class="hd">${list.length > 1 ? `<b>${esc(d.name || this.st(d.entity)?.attributes?.friendly_name || d.entity)}</b>` : ''}<em>${esc(x.txt)}</em>${last ? `<span>${esc(last)}</span>` : ''}</div>
+        ${d.power || d.energy ? `<div class="acp">${this._acPow(d)}</div>` : ''}</div>`;
+    }).join('');
+    this.set('cn_list', html + this._cnAll());
+    this.set('cn_sum', tr('acOn', run));
+  }
+  /* every device with its own power meter (appliances, air conditioners, heating equipment), sorted by power now */
+  _cnMeasured() {
+    const c = this._cfg, seen = new Set(), out = [];
+    const add = (name, power, energy, entity, heat) => { const k = power || energy; if (!k || seen.has(k)) return; seen.add(k); out.push({ name, power, energy, entity, heat }); };
+    (c.loads || []).forEach((d) => add(d.name, d.power, d.energy, d.entity));
+    (c.ac || []).forEach((d) => add(d.name, d.power, d.energy, d.entity));
+    ((c.heating || {}).equipment || []).forEach((d) => add(d.name, d.power, d.energy, d.entity, true));
+    return out;
+  }
+  _cnAll() {
+    const all = this._cnMeasured(); if (all.length < 2) return '';
+    if (all.some((d) => d.energy) && (!this._acE || Date.now() - this._acE.at > 6e5) && !this._acEBusy) this._acLoadE();
+    const rows = all.map((d) => { const p = d.power && this.ok(d.power), w = p ? +p.state : NaN, e = this._acE && d.energy ? this._acE.v[d.energy] : NaN; return { ...d, w, e }; })
+      .sort((a, b) => (isNum(b.w) ? b.w : -1) - (isNum(a.w) ? a.w : -1) || (isNum(b.e) ? b.e : -1) - (isNum(a.e) ? a.e : -1));
+    const load = this.live().load, sumW = rows.reduce((a, r) => a + (isNum(r.w) && r.w > 0 ? r.w : 0), 0), sumE = rows.reduce((a, r) => a + (isNum(r.e) ? r.e : 0), 0);
+        const W = (w) => (!isNum(w) ? '–' : w >= 1000 ? `${fmt(w / 1000, 2)} kW` : `${fmt(w, 0)} W`);
+    return `<div class="cna"><div class="cnt"><span>${tr('cnTotal')}</span><b class="num">${W(sumW)}</b> <small>${tr('acNow')}</small> · <b class="num">${fmt(sumE, 2)} kWh</b> <small>${tr('acToday')}</small></div>
+      ${isNum(load) && load > 0 && sumW <= load * 1.05 ? `<p class="note">${tr('cnShare', W(sumW), W(load), Math.min(100, Math.round(sumW / load * 100)))}</p>` : ''}</div>`;
+  }
+  /* dehumidifiers (humidifier entities): state, humidity, target, mode helper and program windows (input_datetime pairs).
+     The time fields are built once and only refreshed when not focused, like the program editor. */
+  _dhAlarms(d) {
+    const dev = (this.st(d.entity)?.attributes.friendly_name || '').trim();
+    return (d.alarms || []).filter((a) => this.ok(a)?.state === 'on').map((a) => {
+      let n = (this.st(a).attributes.friendly_name || a).trim();
+      if (dev && n.toLowerCase().startsWith(dev.toLowerCase())) n = n.slice(dev.length).trim();
+      return n || a;
+    });
+  }
+  _dhm() {
+    const list = this._cfg.dehum || []; if (!list.length) return;
+    this._dhT = this._dhT || {};
+    if (!this._dhBuilt) {
+      this.set('dh_list', list.map((d, k) => `<div class="acu dh" id="dhu${k}"><div class="hd" id="dhh${k}"></div><div class="acp" id="dhr${k}"></div><div class="dhal" id="dha${k}"></div>
+        <div id="dht${k}"></div><div class="row" id="dhm${k}"></div>
+        ${(d.windows || []).map((w, i) => `<div class="tm dhw"><label><span>${tr('dhWin', i + 1)} · ${tr('start')}</span><input type="text" inputmode="numeric" maxlength="5" placeholder="hh:mm" autocomplete="off" id="dh${k}_${i}_s"></label>
+          <label><span>${tr('end')}</span><input type="text" inputmode="numeric" maxlength="5" placeholder="hh:mm" autocomplete="off" id="dh${k}_${i}_e"></label></div>`).join('')}
+        <p class="perr" id="dh${k}_err"></p></div>`).join(''));
+      this._dhBuilt = true;
+    }
+    const focus = this.shadowRoot.activeElement;
+    let on = 0;
+    list.forEach((d, k) => {
+      const s = this.ok(d.entity);
+      if (!s) { this.set(`dhh${k}`, `<b>${esc(d.name || d.entity)}</b><span>${tr('unavailable')}</span>`); return; }
+      const a = s.attributes, isOn = s.state === 'on'; if (isOn) on++;
+      const h = parseFloat(a.current_humidity);
+      const tgtS = d.target && this.ok(d.target), tgt = this._dhT[k] != null ? this._dhT[k] : tgtS ? parseFloat(tgtS.state) : parseFloat(a.humidity);
+      const md = d.mode && this.ok(d.mode), why = d.reason && this.ok(d.reason);
+      this.$(`#dhu${k}`).className = `acu dh ${isOn ? 'on' : ''}`;
+      this.set(`dhh${k}`, `${list.length > 1 ? `<b>${esc(d.name || a.friendly_name || d.entity)}</b>` : ''}<em>${isOn ? tr('dhOn') : tr('dhOff')}</em><span>${isNum(h) ? tr('dhNow', fmt(h, 0)) : ''}</span>`);
+      this.set(`dhr${k}`, why && why.state ? `${ic('drop')}<span>${esc(why.state)}</span>` : '');
+      this.set(`dha${k}`, this._dhAlarms(d).map((x) => `<span>⚠ ${esc(x)}</span>`).join(''));
+      this.set(`dht${k}`, `<div class="row"><small>${tr('dhTarget')}</small></div><div class="tt"><button data-dh="${k}" data-act="t" data-v="-1" aria-label="−">−</button><strong>${isNum(tgt) ? fmt(tgt, 0) + ' %' : '–'}</strong><button data-dh="${k}" data-act="t" data-v="1" aria-label="+">+</button></div>`);
+      const opts = md ? (md.attributes.options || []) : ['On', 'Off'];
+      const cur = md ? md.state : (isOn ? 'On' : 'Off');
+      this.set(`dhm${k}`, `<small>${tr('acMode')}</small>${opts.map((o) => `<button class="${o === cur ? 'on' : ''} ${o === 'Off' ? 'off' : ''}" data-dh="${k}" data-act="mode" data-v="${esc(o)}">${esc(T[L].dhModes[o] || o)}</button>`).join('')}`);
+      (d.windows || []).forEach((w, i) => [['s', w[0]], ['e', w[1]]].forEach(([x, id]) => {
+        const el = this.$(`#dh${k}_${i}_${x}`), v = this.ok(id); if (!el) return;
+        el.disabled = !v; if (el !== focus && v) el.value = String(v.state).slice(0, 5);
+      }));
+    });
+    this.set('dh_sum', list.length === 1 ? (on ? tr('dhOn') : tr('dhOff')) : tr('acOn', on));
+  }
+  async _dhAct(k, act, v) {
+    const d = (this._cfg.dehum || [])[k], s = d && this.ok(d.entity); if (!s) return;
+    const msg = (x, err) => { const m = this.$('#dh_msg'); if (m) { m.textContent = x; m.classList.toggle('err', !!err); } };
+    try {
+      if (act === 'mode') {
+        if (d.mode) await this._hass.callService(d.mode.split('.')[0], 'select_option', { entity_id: d.mode, option: v });
+        else await this._hass.callService('humidifier', v === 'Off' ? 'turn_off' : 'turn_on', { entity_id: d.entity });
+        msg(''); return;
+      }
+      if (act === 't') {
+        const ts = d.target && this.st(d.target), a = s.attributes;
+        const step = ts ? (+ts.attributes.step || 5) : 5, lo = ts ? (+ts.attributes.min || 30) : (a.min_humidity ?? 30), hi = ts ? (+ts.attributes.max || 80) : (a.max_humidity ?? 80);
+        const base = this._dhT[k] != null ? this._dhT[k] : ts ? parseFloat(ts.state) : (a.humidity ?? 50);
+        this._dhT[k] = Math.min(hi, Math.max(lo, Math.round((base + step * +v) / step) * step));
+        this._dhm();
+        clearTimeout(this._dhTimer);
+        this._dhTimer = setTimeout(async () => {
+          const t = this._dhT[k];
+          try {
+            if (d.target) await this._hass.callService(d.target.split('.')[0], 'set_value', { entity_id: d.target, value: t });
+            if (!d.target || this.ok(d.entity)?.state === 'on') await this._hass.callService('humidifier', 'set_humidity', { entity_id: d.entity, humidity: t });
+            msg('');
+          } catch (e) { msg(tr('saveErr', e && e.message ? e.message : e), true); }
+          delete this._dhT[k]; this._dhm();
+        }, 1000);
+      }
+    } catch (e) { msg(tr('modeError', e && e.message ? e.message : e), true); }
+  }
+  async _dhTime(el) {
+    const m = /^dh(\d+)_(\d+)_(s|e)$/.exec(el && el.id || ''); if (!m) return;
+    const k = +m[1], i = +m[2], d = (this._cfg.dehum || [])[k], w = d && (d.windows || [])[i]; if (!w) return;
+    const err = (x) => { const e = this.$(`#dh${k}_err`); if (e) e.textContent = x || ''; };
+    const q = /^\s*(\d{1,2})[:.]?(\d{2})\s*$/.exec(String(el.value || ''));
+    if (!q || +q[1] > 23 || +q[2] > 59) { err(tr('badTime')); return; }
+    const hhmm = `${String(+q[1]).padStart(2, '0')}:${q[2]}`; el.value = hhmm;
+    const other = this.$(`#dh${k}_${i}_${m[3] === 's' ? 'e' : 's'}`);
+    if (other && other.value === hhmm) { err(tr('sameTime')); return; }
+    try {
+      await this._hass.callService('input_datetime', 'set_datetime', { entity_id: m[3] === 's' ? w[0] : w[1], time: `${hhmm}:00` });
+      err('');
+    } catch (e) { err(tr('saveErr', e && e.message ? e.message : e)); }
+  }
+  /* consumption from the AC's plug: power now and energy since midnight (from HA statistics, refreshed every 10 min) */
+  _acPow(d) {
+    if (!d.power && !d.energy) return '';
+    const p = d.power && this.ok(d.power), w = p ? +p.state : NaN;
+    if (d.energy && (!this._acE || Date.now() - this._acE.at > 6e5) && !this._acEBusy) this._acLoadE();
+    const e = this._acE && this._acE.v[d.energy];
+    const parts = [];
+    if (isNum(w)) parts.push(`<b class="num">${w >= 1000 ? fmt(w / 1000, 2) + ' kW' : fmt(w, 0) + ' W'}</b> ${tr('acNow')}`);
+    if (isNum(e)) parts.push(`<b class="num">${fmt(e, 2)} kWh</b> ${tr('acToday')}`);
+    return parts.length ? `${ic('bolt')}${parts.join(' · ')}` : '';
+  }
+  async _acLoadE() {
+    const ids = [...(this._cfg.ac || []), ...(this._cfg.loads || []), ...((this._cfg.heating || {}).equipment || [])].map((d) => d.energy).filter(Boolean); if (!ids.length) return;
+    this._acEBusy = true;
+    try {
+      const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+      const q = (list) => this._hass.callWS({ type: 'recorder/statistics_during_period', start_time: d0.toISOString(), statistic_ids: list, period: 'day', types: ['change'] });
+      let r;
+      try { r = await q(ids); } catch (e) {
+        /* one bad id (a new or renamed sensor) must not blank the others: ask one by one */
+        r = {}; for (const id of ids) { try { Object.assign(r, await q([id])); } catch (e2) { /* skip this one */ } }
+      }
+      const v = {}; ids.forEach((id) => { if (r && r[id]) v[id] = r[id].reduce((a, x) => a + (+x.change || 0), 0); else if (!this.ok(id)) return; else v[id] = 0; });
+      this._acE = { at: Date.now(), v };
+    } catch (e) { this._acE = { at: Date.now() - 5.4e5, v: (this._acE && this._acE.v) || {} }; }   // retry in about a minute, keep the old values
+    this._acEBusy = false; this._acs(); this._cns(); this._update();
   }
   async _acAct(k, act, v) {
     const d = (this._cfg.ac || [])[k], s = d && this.ok(d.entity); if (!s) return;

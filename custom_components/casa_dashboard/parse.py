@@ -1,5 +1,6 @@
 """Option texts -> panel config. No Home Assistant imports, so it can be tested on its own."""
 from __future__ import annotations
+import re
 
 # icon of an equipment line, from words in its name or entity id
 ICONS = (
@@ -64,17 +65,22 @@ def equipment(text: str | None) -> list[dict]:
     "Rezistență = switch.rez = sensor.temp_acm = ACM": a sensor after the switch is shown on its row, with an
     optional label (any other word) before the value.
     "Centrala Baxi = switch.baxi = alerta = input_select.baxi_mod = input_text.baxi_motiv": a select gives the
-    row a mode button (tap to change), an input_text shows the automation's reason under the name."""
+    row a mode button (tap to change), an input_text shows the automation's reason under the name.
+    Sensors named ..._power and ..._energy (e.g. from a Shelly meter) show the power now and the kWh used today."""
     out = []
     for x in named(text):
         ents = [e for e in x["extra"] if _entity(e)]
         mode = next((e for e in ents if e.startswith(("input_select.", "select."))), "")
         reason = next((e for e in ents if e.startswith("input_text.")), "")
-        value = next((e for e in ents if e not in (mode, reason)), "")
+        # a power meter on the row: "..._power" (W) and "..._energy" (kWh, total) sensors
+        power = next((e for e in ents if e.startswith("sensor.") and e.endswith("_power")), "")
+        energy = next((e for e in ents if e.startswith("sensor.") and e.endswith("_energy")), "")
+        value = next((e for e in ents if e not in (mode, reason, power, energy)), "")
         words = [e for e in x["extra"] if not _entity(e) and not e.lower().startswith("alert")]
         out.append({"name": x["name"], "entity": x["entity"], "icon": icon_for(x["name"], x["entity"]),
                     "alert": any(e.lower().startswith("alert") for e in x["extra"]), "value": value,
-                    "label": words[0] if words else "", "mode": mode, "reason": reason})
+                    "label": words[0] if words else "", "mode": mode, "reason": reason,
+                    "power": power, "energy": energy})
     return out
 
 
@@ -97,6 +103,29 @@ TOGGLE_DOMAINS = ("switch.", "input_boolean.", "binary_sensor.")
 NUMBER_DOMAINS = ("number.", "input_number.", "sensor.")
 
 
+def months(text: str | None) -> list[dict]:
+    """"2026-09 = produs 1888.8, consum 852, import 12.9, export 1010": month totals (kWh) typed in by hand,
+    for months the HA statistics don't have. Field names in Romanian or English; any order; missing ones skipped."""
+    names = {"produs": "pv", "productie": "pv", "producție": "pv", "prod": "pv", "pv": "pv", "produced": "pv", "production": "pv",
+             "consum": "load", "load": "load", "used": "load", "consumption": "load", "import": "imp", "export": "exp"}
+    out = []
+    for line in (text or "").splitlines():
+        if "=" not in line:
+            continue
+        head, rest = line.split("=", 1)
+        m = re.match(r"\s*(\d{4})[-./](\d{1,2})\s*$", head)
+        if not m or not 1 <= int(m.group(2)) <= 12:
+            continue
+        row = {"m": f"{m.group(1)}-{int(m.group(2)):02d}"}
+        for key, val in re.findall(r"([a-zA-ZăâîșțĂÂÎȘȚ]+)\s*[:=]?\s*(\d+(?:[.,]\d+)?)", rest):
+            k = names.get(key.lower())
+            if k:
+                row[k] = float(val.replace(",", "."))
+        if len(row) > 1:
+            out.append(row)
+    return out
+
+
 def programs(text: str | None) -> list[dict]:
     """"Program 1 = L-V = switch.p1 = number.p1_start = number.p1_stop": a fixed heating program kept on
     a Shelly (virtual components): its on/off entity and its start and end, written as HHMM (545 = 05:45).
@@ -116,6 +145,64 @@ def programs(text: str | None) -> list[dict]:
 
 def simple(text: str | None) -> list[dict]:
     return [{"name": x["name"], "entity": x["entity"]} for x in named(text)]
+
+
+def acs(text: str | None) -> list[dict]:
+    """"AC Parter = climate.x = sensor.priza_power = sensor.priza_energy": the air conditioner, plus optional
+    power / energy sensors (e.g. from a metering plug); the one with "energy" in its id is the energy one."""
+    out = []
+    for x in named(text):
+        row = {"name": x["name"], "entity": x["entity"]}
+        for e in x["extra"]:
+            if e.startswith("sensor."):
+                row["energy" if "energy" in e and "returned" not in e else "power"] = e
+            else:
+                try:
+                    row["on_w"] = float(e.strip().lower().removesuffix("w").strip())   # "= 150 W": above this it runs
+                except ValueError:
+                    pass
+        out.append(row)
+    return out
+
+
+def dehums(text: str | None) -> list[dict]:
+    """"Dezumidificator = humidifier.x = input_select.mod = input_text.motiv = input_number.tinta =
+    input_datetime.start = input_datetime.stop [= input_datetime.start2 = input_datetime.stop2 ...] =
+    binary_sensor.tank_full = sensor.power": a dehumidifier with its mode, reason, target humidity, program
+    windows (start / stop pairs, in order), alarms (binary sensors) and an optional power sensor."""
+    out = []
+    for x in named(text):
+        ents = [e for e in x["extra"] if _entity(e)]
+        pick = lambda *d: next((e for e in ents if e.startswith(d)), "")  # noqa: E731
+        times = [e for e in ents if e.startswith("input_datetime.")]
+        out.append({"name": x["name"], "entity": x["entity"], "mode": pick("input_select.", "select."),
+                    "reason": pick("input_text."), "target": pick("input_number.", "number."),
+                    "windows": [times[i:i + 2] for i in range(0, len(times) - 1, 2)],
+                    "alarms": [e for e in ents if e.startswith("binary_sensor.")],
+                    "power": pick("sensor.")})
+    return out
+
+
+def loads(text: str | None) -> list[dict]:
+    """"Uscător = switch.priza = sensor.priza_power = sensor.priza_energy [= sensor.stare] [= 250 W]": an appliance on a
+    metering plug. The state sensor (any other sensor) shows its text state, e.g. Usucă / Gata / Oprit."""
+    out = []
+    for x in named(text):
+        row = {"name": x["name"], "entity": x["entity"], "power": "", "energy": "", "state": ""}
+        for e in x["extra"]:
+            if e.startswith("sensor.") and e.endswith("_power"):
+                row["power"] = e
+            elif e.startswith("sensor.") and e.endswith("_energy"):
+                row["energy"] = e
+            elif _entity(e):
+                row["state"] = row["state"] or e
+            else:
+                try:
+                    row["on_w"] = float(e.strip().lower().removesuffix("w").strip())
+                except ValueError:
+                    pass
+        out.append(row)
+    return out
 
 
 def detect_deye(entity_ids: list[str]) -> dict:
@@ -167,9 +254,9 @@ def thermostat_text(states: list[tuple[str, str]]) -> str:
 
 def panel_config(s: dict, image_default: str) -> dict:
     """The config the panel receives, from the entry's settings."""
-    from .const import CONF_ALERT_PUFFER, CONF_ALERT_SOC, CONF_BATTERY_KWH, CONF_BATTERY_RESERVE, CONF_PRICE_EXPORT, CONF_PRICE_IMPORT, NUM_DEFAULTS, TODAY_KEYS  # noqa: PLC0415
-    from .const import CONF_ACM, CONF_CAR, CONF_AC, CONF_CAR_NAME, CONF_LIGHTS, CONF_PROGRAMS  # noqa: PLC0415
-    from .const import CONF_BATTERY_INVERT, CONF_DEMAND, CONF_DEVICES, CONF_EQUIPMENT, CONF_HIDRO, CONF_IMAGE, \
+    from .const import CONF_ALERT_PUFFER, CONF_ALERT_SOC, CONF_BATTERY_KWH, CONF_BATTERY_RESERVE, CONF_BAL_EXTRA, CONF_PRICE_EXPORT, CONF_PRICE_IMPORT, NUM_DEFAULTS, TODAY_KEYS  # noqa: PLC0415
+    from .const import CONF_ACM, CONF_CAR, CONF_AC, CONF_DEHUM, CONF_LOADS, CONF_CAR_NAME, CONF_LIGHTS, CONF_PROGRAMS, CONF_ROBOT, CONF_ROBOT_NAME  # noqa: PLC0415
+    from .const import CONF_BATTERY_INVERT, CONF_DEMAND, CONF_DEVICES, CONF_EQUIPMENT, CONF_HIDRO, CONF_BILLS, CONF_IMAGE, \
         CONF_MODE, CONF_MODE_REASON, CONF_PUFFER, CONF_THERMOSTATS, CONF_TITLE, CONF_WEATHER, ENERGY_KEYS  # noqa: PLC0415
     energy = {k: s.get(k) for k in ENERGY_KEYS if s.get(k)}
     energy["battery_invert"] = bool(s.get(CONF_BATTERY_INVERT))
@@ -193,11 +280,16 @@ def panel_config(s: dict, image_default: str) -> dict:
             "programs": programs(s.get(CONF_PROGRAMS)),
         },
         "hidro": contracts(s.get(CONF_HIDRO)),
+        "bills": [{"name": x["name"], "entity": x["entity"]} for x in named(s.get(CONF_BILLS))],
         "devices": simple(s.get(CONF_DEVICES)),
         "lights": simple(s.get(CONF_LIGHTS)),
-        "ac": simple(s.get(CONF_AC)),
+        "ac": acs(s.get(CONF_AC)),
+        "dehum": dehums(s.get(CONF_DEHUM)),
+        "loads": loads(s.get(CONF_LOADS)),
         "car": {"prefix": str(s.get(CONF_CAR)).strip(), "name": s.get(CONF_CAR_NAME) or ""} if str(s.get(CONF_CAR) or "").strip() else {},
+        "robot": {"prefix": str(s.get(CONF_ROBOT)).strip().removeprefix("vacuum."), "name": s.get(CONF_ROBOT_NAME) or ""} if str(s.get(CONF_ROBOT) or "").strip() else {},
         "today": {k: s.get(k) for k in TODAY_KEYS if s.get(k)},
         "alerts": {"soc": num(CONF_ALERT_SOC), "puffer": num(CONF_ALERT_PUFFER)},
         "prices": {"imp": num(CONF_PRICE_IMPORT), "exp": num(CONF_PRICE_EXPORT)},
+        "bal_extra": months(s.get(CONF_BAL_EXTRA)),
     }
