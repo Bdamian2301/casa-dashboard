@@ -55,7 +55,7 @@
         "data_description": {
           "price_import": "What you pay per kWh taken from the grid, VAT included. Used for the monthly balance; 0 = hidden.",
           "price_export": "What you get (or are credited) per kWh sent to the grid.",
-          "bal_extra": "Months HA has no statistics for, one per line, from the Deye app: 2026-09 = produced 1888.8, used 852, import 12.9, export 1010 (kWh). Months HA has come from HA."
+          "bal_extra": "Months typed by hand, one per line, from the Deye app: 2026-09 = produced 1888.8, used 852, import 12.9, export 1010 (kWh). A month written here replaces the one from HA; the others come from HA."
         }
       },
       "heating": {
@@ -73,7 +73,7 @@
         },
         "data_description": {
           "thermostats": "One per line: name = entity. For a thermostat that does not report when it heats, add the entity that shows its heat demand (on/off). Example: Shop = climate.shop = sensor.boiler_relay",
-          "equipment": "One per line: name = entity, and = alert to show it in orange while it runs. Example: Boiler = switch.boiler = alert. Optionally on the same line: an input_select for the mode (a button to change it) and an input_text for the reason, e.g. Boiler = switch.baxi = alert = input_select.baxi_mod = input_text.baxi_motiv",
+          "equipment": "One per line: name = entity, and = alert to show it in orange while it runs. Example: Boiler = switch.boiler = alert. Optionally on the same line: an input_select for the mode (a button to change it) and an input_text for the reason, e.g. Boiler = switch.baxi = alert = input_select.baxi_mod = input_text.baxi_motiv. You can also show sensors on the row, each with its label before it, e.g. Heat pump = switch.hp = Flow = sensor.hp_flow = Return = sensor.hp_return",
           "mode_reason": "Text entity where the automation writes what it decided, e.g. input_text.pdc_motiv. Shown under the heating mode.",
           "programs": "One per line: name = days = switch = start = end. Days: L-V for Monday–Friday, daily for every day. Times are HHMM numbers, as on the Shelly (545 = 05:45). Example: Program 1 = L-V = switch.wilo_program_1 = number.wilo_p1_start = number.wilo_p1_stop"
         }
@@ -101,7 +101,7 @@
           "bills": "One per line: name = the account's \"amount due\" sensor (e.g. from Utilități România); the due date, last bill and PDF link are read from the sensors next to it. Example: Gas = sensor.premier_energy_home_de_plata",
           "devices": "One per line: name = entity. Unavailable ones turn red after 5 minutes.",
           "car": "The OverDrive device id, e.g. overdrive_123456 (as in its entity ids). Empty = no car card.",
-          "lights": "One per line: name = entity (switch or light). Example: Gazebo = switch.gazebo. The sunset / sunrise automation comes from the lumini_exterior.yaml package.",
+          "lights": "One per line: name = entity (switch or light). Example: Gazebo = switch.gazebo. The sunset / sunrise automation is your own; it is not part of the integration.",
           "ac": "One per line: name = climate entity, optionally the power and energy sensors of its plug. Example: AC Living = climate.ac_living = sensor.plug_ac_power = sensor.plug_ac_energy",
           "dehum": "One per line: name = humidifier entity, then its helpers in any order: mode (input_select), reason (input_text), target humidity (input_number), program windows as start and stop pairs (input_datetime), alarms (binary_sensor, e.g. tank full). Example: Dehumidifier = humidifier.senso_25 = input_select.dehum_mode = input_text.dehum_reason = input_number.dehum_target = input_datetime.dehum_start = input_datetime.dehum_stop = binary_sensor.senso_25_tank_full",
           "loads": "One per line: name = plug (switch), its power and energy sensors, optionally a state sensor and the W above which it runs. Example: Dryer = switch.dryer_plug = sensor.dryer_plug_power = sensor.dryer_plug_energy = sensor.dryer_state = 250 W",
@@ -164,7 +164,7 @@
         "data_description": {
           "price_import": "What you pay per kWh taken from the grid, VAT included. Used for the monthly balance; 0 = hidden.",
           "price_export": "What you get (or are credited) per kWh sent to the grid.",
-          "bal_extra": "Months HA has no statistics for, one per line, from the Deye app: 2026-09 = produced 1888.8, used 852, import 12.9, export 1010 (kWh). Months HA has come from HA."
+          "bal_extra": "Months typed by hand, one per line, from the Deye app: 2026-09 = produced 1888.8, used 852, import 12.9, export 1010 (kWh). A month written here replaces the one from HA; the others come from HA."
         }
       },
       "heating": {
@@ -182,7 +182,7 @@
         },
         "data_description": {
           "thermostats": "One per line: name = entity. For a thermostat that does not report when it heats, add the entity that shows its heat demand (on/off). Example: Shop = climate.shop = sensor.boiler_relay",
-          "equipment": "One per line: name = entity, and = alert to show it in orange while it runs. Example: Boiler = switch.boiler = alert. Optionally on the same line: an input_select for the mode (a button to change it) and an input_text for the reason, e.g. Boiler = switch.baxi = alert = input_select.baxi_mod = input_text.baxi_motiv",
+          "equipment": "One per line: name = entity, and = alert to show it in orange while it runs. Example: Boiler = switch.boiler = alert. Optionally on the same line: an input_select for the mode (a button to change it) and an input_text for the reason, e.g. Boiler = switch.baxi = alert = input_select.baxi_mod = input_text.baxi_motiv. You can also show sensors on the row, each with its label before it, e.g. Heat pump = switch.hp = Flow = sensor.hp_flow = Return = sensor.hp_return",
           "mode_reason": "Text entity where the automation writes what it decided, e.g. input_text.pdc_motiv. Shown under the heating mode.",
           "programs": "One per line: name = days = switch = start = end. Days: L-V for Monday–Friday, daily for every day. Times are HHMM numbers, as on the Shelly (545 = 05:45). Example: Program 1 = L-V = switch.wilo_program_1 = number.wilo_p1_start = number.wilo_p1_stop"
         }
@@ -210,7 +210,7 @@
           "bills": "One per line: name = the account's \"amount due\" sensor (e.g. from Utilități România); the due date, last bill and PDF link are read from the sensors next to it. Example: Gas = sensor.premier_energy_home_de_plata",
           "devices": "One per line: name = entity. Unavailable ones turn red after 5 minutes.",
           "car": "The OverDrive device id, e.g. overdrive_123456 (as in its entity ids). Empty = no car card.",
-          "lights": "One per line: name = entity (switch or light). Example: Gazebo = switch.gazebo. The sunset / sunrise automation comes from the lumini_exterior.yaml package.",
+          "lights": "One per line: name = entity (switch or light). Example: Gazebo = switch.gazebo. The sunset / sunrise automation is your own; it is not part of the integration.",
           "ac": "One per line: name = climate entity, optionally the power and energy sensors of its plug. Example: AC Living = climate.ac_living = sensor.plug_ac_power = sensor.plug_ac_energy",
           "dehum": "One per line: name = humidifier entity, then its helpers in any order: mode (input_select), reason (input_text), target humidity (input_number), program windows as start and stop pairs (input_datetime), alarms (binary_sensor, e.g. tank full). Example: Dehumidifier = humidifier.senso_25 = input_select.dehum_mode = input_text.dehum_reason = input_number.dehum_target = input_datetime.dehum_start = input_datetime.dehum_stop = binary_sensor.senso_25_tank_full",
           "loads": "One per line: name = plug (switch), its power and energy sensors, optionally a state sensor and the W above which it runs. Example: Dryer = switch.dryer_plug = sensor.dryer_plug_power = sensor.dryer_plug_energy = sensor.dryer_state = 250 W",

@@ -7,7 +7,7 @@ ICONS = (
     (("pompa de caldura", "pompă de căldură", "pdc", "heat pump"), "hp"),
     (("centrala", "centrală", "baxi", "boiler", "cazan"), "boiler"),
     (("wilo", "recirculare", "pompa", "pompă", "pump"), "pump"),
-    (("rezistenta", "rezistență", "heater", "boiler electric"), "bolt"),
+    (("rezistenta", "rezistență", "heater", "boiler electric", "acm"), "bolt"),
 )
 DEYE_SUFFIX = {
     "pv1": "dc_power_pv1",
@@ -75,11 +75,26 @@ def equipment(text: str | None) -> list[dict]:
         # a power meter on the row: "..._power" (W) and "..._energy" (kWh, total) sensors
         power = next((e for e in ents if e.startswith("sensor.") and e.endswith("_power")), "")
         energy = next((e for e in ents if e.startswith("sensor.") and e.endswith("_energy")), "")
-        value = next((e for e in ents if e not in (mode, reason, power, energy)), "")
+        # sensors shown on the row; a word right before a sensor is its label
+        # ("PDC = switch.pdc = Tur = sensor.pdc_tur = Retur = sensor.pdc_retur")
+        values, pending = [], ""
+        for e in x["extra"]:
+            if not _entity(e):
+                if not e.lower().startswith("alert"):
+                    pending = e
+                continue
+            if e in (mode, reason, power, energy):
+                continue
+            values.append({"entity": e, "label": pending})
+            pending = ""
         words = [e for e in x["extra"] if not _entity(e) and not e.lower().startswith("alert")]
+        if len(values) == 1 and not values[0]["label"] and words:
+            values[0]["label"] = words[0]   # one sensor: the label may be anywhere on the line
         out.append({"name": x["name"], "entity": x["entity"], "icon": icon_for(x["name"], x["entity"]),
-                    "alert": any(e.lower().startswith("alert") for e in x["extra"]), "value": value,
-                    "label": words[0] if words else "", "mode": mode, "reason": reason,
+                    "alert": any(e.lower().startswith("alert") for e in x["extra"]),
+                    "value": values[0]["entity"] if values else "",
+                    "label": values[0]["label"] if values else "",
+                    "values": values, "mode": mode, "reason": reason,
                     "power": power, "energy": energy})
     return out
 
