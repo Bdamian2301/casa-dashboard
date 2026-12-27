@@ -4,7 +4,7 @@
  * Author: Bogdan Damian. SPDX-License-Identifier: MIT
  */
 (() => {
-const VERSION = '0.43.3';
+const VERSION = '0.43.4';
 const CAR_CONTROLS = false;
 
 const CSS = `
@@ -1090,22 +1090,26 @@ class CasaPanel extends HTMLElement {
         ${this._inv() ? `<div class="wxm" id="ivm" hidden><div class="wxp ivp" role="dialog" aria-modal="true" aria-label="${tr('ivTitle')}"><button class="wxx" id="ivx" aria-label="${tr('close')}">✕</button><div id="ivc"></div></div></div>` : ''}
         ${c.weather ? `<div class="wxm" id="wxm" hidden><div class="wxp" role="dialog" aria-modal="true" aria-label="${tr('weather')}"><button class="wxx" id="wxx" aria-label="${tr('close')}">✕</button><div id="wxc"></div></div></div>` : ''}
       </div>`;
+    // The shadow root outlives a render: drop the listeners of the previous one, or every tap is handled twice
+    // (a card would open and close at once, a command would be sent two times).
+    this._ls?.abort(); this._ls = new AbortController();
+    const on = (type, fn, opt) => this.shadowRoot.addEventListener(type, fn, { ...opt, signal: this._ls.signal });
     const hit = (ev, leave) => { const h = ev.target.closest && ev.target.closest('[data-hit]'); if (h) this._tip(ev, h.dataset.hit, leave);
       const tb = ev.target.closest && ev.target.closest('[data-tl]'); if (tb) this._tlTip(ev, tb, leave); };
-    this.shadowRoot.addEventListener('pointermove', (ev) => hit(ev));
-    this.shadowRoot.addEventListener('pointerdown', (ev) => hit(ev));
-    this.shadowRoot.addEventListener('pointerout', (ev) => hit(ev, true));
+    on('pointermove', (ev) => hit(ev));
+    on('pointerdown', (ev) => hit(ev));
+    on('pointerout', (ev) => hit(ev, true));
     let sy = null, sc = null;
-    this.shadowRoot.addEventListener('touchstart', (ev) => { const c = !this.hasAttribute('wide') && ev.target.closest('.card.mo'); if (c && (c.scrollTop <= 0 || ev.target.closest('h2'))) { sy = ev.touches[0].clientY; sc = c; } }, { passive: true });
-    this.shadowRoot.addEventListener('touchmove', (ev) => { if (sc == null) return; const dy = ev.touches[0].clientY - sy; if (dy > 0 && sc.scrollTop <= 0) sc.style.transform = `translateY(${dy}px)`; }, { passive: true });
-    this.shadowRoot.addEventListener('touchend', (ev) => { if (sc == null) return; const dy = (ev.changedTouches[0]?.clientY ?? sy) - sy;
+    on('touchstart', (ev) => { const c = !this.hasAttribute('wide') && ev.target.closest('.card.mo'); if (c && (c.scrollTop <= 0 || ev.target.closest('h2'))) { sy = ev.touches[0].clientY; sc = c; } }, { passive: true });
+    on('touchmove', (ev) => { if (sc == null) return; const dy = ev.touches[0].clientY - sy; if (dy > 0 && sc.scrollTop <= 0) sc.style.transform = `translateY(${dy}px)`; }, { passive: true });
+    on('touchend', (ev) => { if (sc == null) return; const dy = (ev.changedTouches[0]?.clientY ?? sy) - sy;
       if (dy > 90 && sc.scrollTop <= 0) { this._mo = ''; this._mnav(); } else sc.style.transform = ''; sy = null; sc = null; }, { passive: true });
-    this.shadowRoot.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && this._mo) { this._mo = ''; this._mnav(); } });
-    this.shadowRoot.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#wxm') && !this.$('#wxm').hidden) this._wxClose(); });
-    this.shadowRoot.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#ivm') && !this.$('#ivm').hidden) this._ivClose(); });
-    this.shadowRoot.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#thm') && !this.$('#thm').hidden) this._thClose(); });
-    this.shadowRoot.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#rpm') && !this.$('#rpm').hidden) this.$('#rpm').hidden = true; });
-    this.shadowRoot.addEventListener('click', (ev) => {
+    on('keydown', (ev) => { if (ev.key === 'Escape' && this._mo) { this._mo = ''; this._mnav(); } });
+    on('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#wxm') && !this.$('#wxm').hidden) this._wxClose(); });
+    on('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#ivm') && !this.$('#ivm').hidden) this._ivClose(); });
+    on('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#thm') && !this.$('#thm').hidden) this._thClose(); });
+    on('keydown', (ev) => { if (ev.key === 'Escape' && this.$('#rpm') && !this.$('#rpm').hidden) this.$('#rpm').hidden = true; });
+    on('click', (ev) => {
       const cb = ev.target.closest('[data-car]'); if (cb) { this._carCmd(cb.dataset.car, cb.dataset.v); return; }
       if (ev.target.closest('#pg_list')) { this._progOpen = true; this._progBuilt = false; this._programs(); return; }
       if (ev.target.closest('#pg_done')) { this._progOpen = false; this._programs(); return; }
@@ -1165,8 +1169,8 @@ class CasaPanel extends HTMLElement {
       const b = ev.target.closest('[data-id]'); if (b) this.more(b.dataset.id);
       if (ev.target.closest('#menu')) this.dispatchEvent(new Event('hass-toggle-menu', { bubbles: true, composed: true }));
     });
-    this.shadowRoot.addEventListener('change', (ev) => { this._progChange(ev.target); this._dhTime(ev.target); this._ivInput(ev.target); this._hpInput(ev.target); });
-    this.shadowRoot.addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.id === 'pg_list') { ev.preventDefault(); this._progOpen = true; this._progBuilt = false; this._programs(); } });
+    on('change', (ev) => { this._progChange(ev.target); this._dhTime(ev.target); this._ivInput(ev.target); this._hpInput(ev.target); });
+    on('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.id === 'pg_list') { ev.preventDefault(); this._progOpen = true; this._progBuilt = false; this._programs(); } });
     this._progBuilt = false; this._dhBuilt = false;
     this._built = true; this._grDrawn = false; this._time(); this._update();
     // opened from the weekly phone notification (/casa?raport=incalzire): show the summary once, then drop the parameter

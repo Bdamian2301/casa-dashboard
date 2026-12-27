@@ -1,5 +1,11 @@
 # Noutăți
 
+## 0.43.4
+
+**Corecturi**
+- Cardurile se deschid din nou la atingere. După o redesenare a paginii (de exemplu la schimbarea limbii), o atingere era numărată de două ori și cardul se închidea imediat.
+- Din aceeași cauză, unele butoane puteau trimite comanda dublu, de exemplu „+” la aerul condiționat. Acum fiecare atingere se numără o singură dată.
+
 ## 0.43.3
 
 **Aspect nou**
